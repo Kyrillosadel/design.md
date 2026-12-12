@@ -328,7 +328,7 @@ Motion is a selling point here, so it's plentiful but always meaningful:
 - **Capitalization:** sentence case for headings, buttons and labels.
 - **Terminology:** "system" for what we build, "module" for a part of it. Product names are FreighMatrix and GOldMatrix, written exactly like that.
 - **Buttons:** a verb phrase that names the outcome, such as "Build your system", "Email my list" or "Try the FreighMatrix demo".
-- **Contact:** email only, info@gomatrixco.com. Never show a phone number.
+- **Contact:** email only, info@gomatrixco.com. Never show a phone number or the office address.
 - **Samples:** illustrative data is marked once nearby ("Sample tasks for illustration"). Never invent testimonials, client logos or statistics.
 
 ## Components
@@ -349,6 +349,6 @@ Live implementation: `@site/index.html`.
 - Do support light and dark themes on every page, and check WCAG AA contrast in both.
 - Do draw icons as inline SVG.
 - Don't put gold text on light surfaces. Use Gold Ink instead.
-- Don't show the phone number.
+- Don't show the phone number or the office address.
 - Don't use all-caps eyebrows, numbered markers on non-sequences, or emoji icons.
 - Don't let any button, grid or media element overflow a 360px-wide screen.
