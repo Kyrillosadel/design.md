@@ -237,6 +237,11 @@ components:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.neutral}"
     size: 34px
+  share-image:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    width: 1200px
+    height: 630px
   board-freighmatrix:
     backgroundColor: "{colors.freighmatrix.navy}"
     textColor: "{colors.on-primary}"
@@ -326,6 +331,7 @@ Motion is a selling point here, so it's plentiful but always meaningful:
 - **Tone:** confident, plain and practical. Say what the system does for the company. No hype words, no exclamation marks.
 - **Lead message:** "Whatever system your company needs, we build it." Custom systems come first, and products are supporting proof.
 - **Capitalization:** sentence case for headings, buttons and labels.
+- **Company name:** "GO Matrix" in headings and the logo. Also write the one-word form "GoMatrix" at least once on every page (the hero lede and the footer), so search engines connect both spellings. Say where we are in plain words: "software and AI company in Cairo, Egypt".
 - **Terminology:** "system" for what we build, "module" for a part of it. Product names are FreighMatrix and GOldMatrix, written exactly like that.
 - **Buttons:** a verb phrase that names the outcome, such as "Build your system", "Email my list" or "Try the FreighMatrix demo".
 - **Contact:** email only, info@gomatrixco.com. Never show a phone number or the office address.
@@ -341,6 +347,7 @@ Live implementation: `@site/index.html`.
 - **Product tab:** a large button with a drawn SVG product icon, the name in the product's colours and a status pill. Never use pasted PNG icons.
 - **Card:** a panel on `surface-card` with a 1px outline.
 - **Ticker:** a gold band scrolling the system types, separated by maroon dots.
+- **Share image:** `share-image` is the 1200×630 picture shown when the site is shared or listed (`site/media/og-image.png`). Maroon background, the dark-theme Neural G logo, one line in Montserrat about custom systems, gold accent, and www.gomatrixco.com. No photos, no phone number.
 
 ## Do's and Don'ts
 

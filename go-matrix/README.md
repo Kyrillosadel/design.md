@@ -5,3 +5,11 @@
 - `site/`: the website served at https://www.gomatrixco.com (Cloudflare Pages project `gomatrix`).
 
 Backup of the site before the DESIGN.md changes: commit 29348c1.
+
+## Search (SEO)
+
+- `site/index.html` head: title, meta description, canonical, Open Graph/Twitter tags, icons and JSON-LD (Organization "GoMatrix", WebSite, FreighMatrix).
+- `site/robots.txt` and `site/sitemap.xml`: add every new page to the sitemap.
+- `site/404.html`: real 404s. Without it Cloudflare Pages serves the home page for every unknown address, which is why robots.txt and sitemap.xml used to show the home page.
+- `site/_headers`: `noindex` on the `*.pages.dev` copies so Google only lists www.gomatrixco.com. When the security headers from the security review are applied, merge them into this file.
+- Share image: `site/media/og-image.png` (1200×630, see `share-image` in DESIGN.md).
