@@ -85,6 +85,16 @@ typography:
     fontSize: 13px
     fontWeight: 600
     lineHeight: 1.3
+  headline-ar:
+    fontFamily: Cairo
+    fontSize: 52px
+    fontWeight: 800
+    lineHeight: 1.25
+  body-ar:
+    fontFamily: Cairo
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.8
   sm:
     display:
       fontFamily: Montserrat
@@ -301,12 +311,15 @@ Both themes are required. The theme is chosen by a visible switch in the nav (re
 - Sentence case everywhere. No all-caps labels or eyebrows above headings.
 - Body copy runs 16 to 20px with lines under about 70 characters.
 - Headings scale fluidly between the `sm` and top-level sizes with `clamp()`.
+- **Arabic pages** use **Cairo** (`headline-ar`, `body-ar`), set right to left. Arabic needs looser line height than Latin, and no negative letter spacing. The brand is written "جو ماتريكس" in Arabic text, with "GO Matrix" kept in Latin in the logo.
 
 ## Layout
 
 Full-width colour bands with content centred in a 1240px column. Gutters are 16px on phones and up to 40px on desktop. Sections breathe with 64px to 120px of vertical padding.
 
-The page order is: hero (headline, CTAs, animated logo), ticker of system types, system builder, before/after board, products, how we work (3 steps), contact, footer. Grids use `repeat(auto-fill, minmax(min(100%, Npx), 1fr))` so buttons and cards rewrap on any screen. Media keeps fixed aspect ratios: logo 1/1, video 16/9, board 5/3.4 (stacked on phones).
+The page order is: hero (headline, CTAs, animated logo), ticker of system types, system builder, before/after board, products, how we work (3 steps), contact, footer. Inner pages (About, What we build, FreighMatrix, Arabic) share one layout from `site/site.css`: a maroon header band with the nav, an H1 and a lede; content sections on the page surface, alternating with `surface-container`; a maroon contact band; then the footer. Every page links to the others from the nav and footer, and its title starts with what the page is about followed by "GO Matrix". Inner pages follow the system theme and need no JavaScript.
+
+Grids use `repeat(auto-fill, minmax(min(100%, Npx), 1fr))` so buttons and cards rewrap on any screen. Media keeps fixed aspect ratios: logo 1/1, video 16/9, board 5/3.4 (stacked on phones).
 
 ## Elevation & Depth
 

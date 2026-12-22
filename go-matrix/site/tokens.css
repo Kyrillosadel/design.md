@@ -85,6 +85,14 @@
   --type-label-sm-size:13px;
   --type-label-sm-weight:600;
   --type-label-sm-leading:1.3;
+  --type-headline-ar-family:Cairo,system-ui,sans-serif;
+  --type-headline-ar-size:52px;
+  --type-headline-ar-weight:800;
+  --type-headline-ar-leading:1.25;
+  --type-body-ar-family:Cairo,system-ui,sans-serif;
+  --type-body-ar-size:17px;
+  --type-body-ar-weight:400;
+  --type-body-ar-leading:1.8;
   --type-sm-display-family:Montserrat,system-ui,sans-serif;
   --type-sm-display-size:36px;
   --type-sm-display-weight:900;
