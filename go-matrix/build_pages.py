@@ -13,6 +13,7 @@ URL = "https://www.gomatrixco.com"
 EMAIL = "info@gomatrixco.com"
 LINKEDIN = "https://www.linkedin.com/company/go-matrix"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61597568141778"
+INSTAGRAM = "https://www.instagram.com/gomatrixco"
 DEMO = "https://freighmatrix.vercel.app/demo"
 YEAR = 2026
 
@@ -63,6 +64,7 @@ def icon(name):
 
 
 LINKEDIN_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.08v5.47h-4v-4.85c0-1.16-.02-2.65-1.61-2.65-1.62 0-1.86 1.26-1.86 2.56v4.94h-4z"/></svg>')
+INSTAGRAM_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>')
 FACEBOOK_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3.1h-3V8.5c0-.9.25-1.5 1.55-1.5h1.6V4.2c-.3-.04-1.25-.12-2.35-.12-2.3 0-3.9 1.4-3.9 4v2.3H7.8v3.1h2.6V21z"/></svg>')
 
 NAV = {
@@ -148,7 +150,7 @@ def page(*, path, lang, title, desc, h1, lede, crumb, body, cta, ld, alt=None):
   <a class="brand" href="{home}">{mark()}GO MATRIX</a>
   <nav class="flinks" aria-label="{"روابط" if lang == "ar" else "Footer"}">{flinks}</nav>
   <span>{rights}</span>
-  <span class="socials"><a class="social" href="{LINKEDIN}" rel="me noopener" target="_blank" aria-label="GoMatrix on LinkedIn">{LINKEDIN_SVG}</a><a class="social" href="{FACEBOOK}" rel="me noopener" target="_blank" aria-label="GoMatrix on Facebook">{FACEBOOK_SVG}</a></span>
+  <span class="socials"><a class="social" href="{LINKEDIN}" rel="me noopener" target="_blank" aria-label="GoMatrix on LinkedIn">{LINKEDIN_SVG}</a><a class="social" href="{FACEBOOK}" rel="me noopener" target="_blank" aria-label="GoMatrix on Facebook">{FACEBOOK_SVG}</a><a class="social" href="{INSTAGRAM}" rel="me noopener" target="_blank" aria-label="GoMatrix on Instagram">{INSTAGRAM_SVG}</a></span>
 </div></footer>
 </body>
 </html>
