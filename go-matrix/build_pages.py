@@ -400,7 +400,7 @@ AR = page(
 BOOKING_URL = ""
 
 BOOK_JS = """(function(){var f=document.getElementById('book'),q=new URLSearchParams(location.search),src=(q.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24);
-function text(){var out=[];f.querySelectorAll('[data-l]').forEach(function(g){var v=[].map.call(g.querySelectorAll('input,select,textarea'),function(i){return(i.type==='checkbox')?(i.checked?i.value:''):i.value.trim()}).filter(Boolean).join(', ');if(v)out.push(g.dataset.l+': '+v)});if(src)out.push('Ref: '+src);return out.join('\\n')}
+function text(){var out=[];f.querySelectorAll('[data-l]').forEach(function(g){var v=[].map.call(g.querySelectorAll('input,select,textarea'),function(i){return(i.type==='checkbox')?(i.checked?i.value:''):i.value.trim()}).filter(Boolean).join(', ');if(v)out.push('▪ '+g.dataset.l+': '+v)});if(src)out.push('▪ Ref: '+src);return out.join('\\r\\n\\r\\n')}
 f.addEventListener('submit',function(e){e.preventDefault();var c=f.elements.company.value.trim();location.href='mailto:__EMAIL__?subject='+encodeURIComponent(f.dataset.subject+' - '+c)+'&body='+encodeURIComponent(text());document.getElementById('after').hidden=false});
 document.getElementById('copy').addEventListener('click',function(){var b=this,t=b.textContent,d=function(m){b.textContent=m;setTimeout(function(){b.textContent=t},2000)};navigator.clipboard.writeText(text()).then(function(){d(b.dataset.ok)},function(){d(b.dataset.no)})})})();"""
 
