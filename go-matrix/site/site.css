@@ -80,6 +80,26 @@ section.alt{background:var(--bg2)}
 .fm{--pc:var(--color-freighmatrix-teal-strong)}
 .fm .btn.brand{background:var(--pc)}
 
+/* booking form */
+.pick-time{max-width:56em}.or-form{margin:var(--space-lg) 0 var(--space-md)}.pick-time .cta{margin-top:var(--space-md)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:56em;padding:clamp(18px,3vw,32px);border-radius:var(--radius-lg)}
+.form .wide{grid-column:1/-1}
+.field{display:grid;gap:8px;align-content:start;border:0;margin:0;padding:0}
+.field label,.field legend{font-weight:600;font-size:15px;padding:0}
+.field legend{margin-bottom:8px}
+.field small{font-weight:400;color:var(--mute)}
+.field input:not([type=checkbox]),.field select,.field textarea{width:100%;min-height:var(--space-tap-target);padding:10px 14px;border:1px solid var(--mute);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.field textarea{resize:vertical}
+.field ::placeholder{color:var(--mute);opacity:1}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:inline-flex;align-items:center;min-height:var(--space-tap-target);padding:0 18px;border:1px solid var(--mute);border-radius:var(--radius-full);font-weight:500}
+.pick input:checked+span{background:var(--mar);border-color:var(--mar);color:var(--color-on-primary)}
+.pick input:focus-visible+span{outline:3px solid var(--goldf);outline-offset:3px}
+button.btn{cursor:pointer;font-family:inherit}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--mute)}
+
 /* contact band */
 .contact{background:var(--hero);color:var(--color-on-primary)}
 .contact p{color:#EBDDE1;margin:14px 0 26px;max-width:36em;font-size:17px}

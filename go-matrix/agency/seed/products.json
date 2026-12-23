@@ -1,0 +1,31 @@
+{
+  "custom-systems": {
+    "name": "Custom systems", "status": "Live", "conversion": "Discovery call", "page": "https://www.gomatrixco.com/#services",
+    "audience": "Owners and general managers of companies with 10 to 50 staff who run on Excel and WhatsApp",
+    "positioning": "We turn the way your business works into a smarter, connected system.",
+    "verified": ["ERP, CRM, inventory, HR, dashboards and AI assistants are built around how a company works", "One example built by GO Matrix is FreighMatrix"],
+    "notAllowed": ["Client names or results", "Delivery times or prices without the owner's approval"],
+    "pillars": ["Business problems", "Business systems education", "Software demonstrations", "AI and automation"],
+    "angles": ["Your business has outgrown Excel", "Every answer waits for one person", "The number in the meeting is already old"]
+  },
+  "freighmatrix": {
+    "name": "FreighMatrix", "status": "Live, with a public demo", "conversion": "Product demo request", "page": "https://freighmatrix.vercel.app/demo",
+    "audience": "Freight forwarders with 5 to 50 staff",
+    "positioning": "Your freight, in perfect order.",
+    "verified": ["Stages: Rate request, Quote sent, Won, Shipment, Accounting", "Accounting is part of the product today", "A public demo is open"],
+    "notAllowed": ["One-click e-invoice submission until the owner confirms it", "Client names or results"],
+    "pillars": ["Freight and FreighMatrix", "Industry solutions", "Software demonstrations"],
+    "angles": ["Which file has the real rate?", "Quote to accounting without typing it twice"]
+  },
+  "goldmatrix": {
+    "name": "GOld Matrix", "status": "Not public yet", "conversion": "Early interest, once the owner approves a waitlist", "page": null,
+    "audience": "Unknown until the owner defines the product",
+    "positioning": "Our next product is in the works, unique and built with passion.",
+    "verified": ["GOld Matrix is a coming GO Matrix product"],
+    "notAllowed": ["Features, audience, price or launch date"], "pillars": ["Product development"], "angles": []
+  },
+  "_template": {
+    "name": "", "status": "", "conversion": "", "page": null, "audience": "", "positioning": "", "verified": [], "notAllowed": [], "pillars": [], "angles": [],
+    "howTo": "Copy this entry, fill it with facts the owner confirmed, add a persona and a market profile in research, then a campaign. No code changes are needed."
+  }
+}

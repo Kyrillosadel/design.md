@@ -1,4 +1,4 @@
-"""Build the GO Matrix inner pages (About, What we build, FreighMatrix, Arabic).
+"""Build the GO Matrix inner pages (About, What we build, FreighMatrix, Arabic, Book a call).
 
 Usage: python3 go-matrix/build_pages.py
 Writes site/<page>/index.html. The layout and styles live in site/site.css,
@@ -166,13 +166,13 @@ def contact(lang="en"):
     if lang == "ar":
         return f'''<section class="contact" id="contact"><div class="wrap">
   <h2>قل لنا ما النظام الذي تحتاجه شركتك.</h2>
-  <p>راسلنا عن طريقة عمل شركتك اليوم، وسنرد عليك بكيف سنبنيه لك.</p>
-  <div class="cta"><a class="btn gold" href="mailto:{EMAIL}">راسلنا على {EMAIL}</a></div>
+  <p>في مكالمة 20 دقيقة نسمع كيف تعمل شركتك اليوم، ثم نرسل لك خريطة نظام من صفحة واحدة. المكالمة والخريطة مجانًا.</p>
+  <div class="cta"><a class="btn gold" href="/ar/book/">احجز مكالمة 20 دقيقة</a><a class="btn ghost" href="mailto:{EMAIL}">راسلنا على {EMAIL}</a></div>
 </div></section>'''
     return f'''<section class="contact" id="contact"><div class="wrap">
   <h2>Tell us the system you need.</h2>
-  <p>Email us about how your company works today. We will come back with how we would build it.</p>
-  <div class="cta"><a class="btn gold" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
+  <p>In a 20-minute call we hear how your company works today, then send you a one-page system map. The call and the map are free.</p>
+  <div class="cta"><a class="btn gold" href="/book/">Book a 20-minute call</a><a class="btn ghost" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
 </div></section>'''
 
 
@@ -202,7 +202,7 @@ MODULES = [
     ("mobile", "Mobile app", "Your system in the pocket of every team member."),
 ]
 
-TALK = '<a class="btn gold" href="#contact">Talk to us</a>'
+TALK = '<a class="btn gold" href="/book/">Book a 20-minute call</a>'
 
 # ---------------------------------------------------------------- About
 about_body = f'''<section><div class="wrap">
@@ -327,7 +327,7 @@ FREIGHMATRIX = page(
     h1="FreighMatrix, the ERP for freight forwarders",
     lede="Rate requests, quotes, shipments, customers and agents in one system. Built by GO Matrix for the way forwarding teams really work.",
     crumb=[("/", "GO Matrix"), ("/freighmatrix/", "FreighMatrix")],
-    cta=f'<a class="btn gold" href="{DEMO}">Try the live demo</a><a class="btn ghost" href="#contact">Talk to us</a>',
+    cta=f'<a class="btn gold" href="{DEMO}">Try the live demo</a><a class="btn ghost" href="/book/">Book a 20-minute call</a>',
     body=fm_body,
     ld=[{"@type": "SoftwareApplication", "name": "FreighMatrix", "applicationCategory": "BusinessApplication",
          "applicationSubCategory": "Freight forwarding ERP", "operatingSystem": "Web",
@@ -389,12 +389,134 @@ AR = page(
     h1="أي نظام تحتاجه شركتك، نبنيه لك.",
     lede="جو ماتريكس (GO Matrix) شركة برمجيات وذكاء اصطناعي في القاهرة، مصر. نصمم ونبني أنظمة مخصصة للشركات: ERP وCRM والمخزون والموارد البشرية ولوحات المتابعة والأتمتة وأكثر. احكِ لنا كيف يعمل فريقك، ونفصّل النظام على مقاسه.",
     crumb=[("/ar/", "جو ماتريكس")],
-    cta='<a class="btn gold" href="#build">ماذا نبني</a><a class="btn ghost" href="#contact">تواصل معنا</a>',
+    cta='<a class="btn gold" href="/ar/book/">احجز مكالمة 20 دقيقة</a><a class="btn ghost" href="#build">ماذا نبني</a>',
     body=ar_body,
     alt={"en": "/", "ar": "/ar/", "x-default": "/"},
     ld=[{"@type": "WebPage", "url": URL + "/ar/", "name": "جو ماتريكس GO Matrix", "inLanguage": "ar", "about": ORG}])
 
-for rel, html in [("about", ABOUT), ("services", SERVICES), ("freighmatrix", FREIGHMATRIX), ("ar", AR)]:
+# ---------------------------------------------------------------- Booking
+# Paste the online calendar link here (for example a Zoho Bookings page) once it exists.
+# While it is empty, the form writes a complete email that the visitor sends.
+BOOKING_URL = "https://gomatrix.zohobookings.com/5022517000000044045"
+
+BOOK_JS = """(function(){var f=document.getElementById('book'),q=new URLSearchParams(location.search),src=(q.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24);
+function text(){var out=[];f.querySelectorAll('[data-l]').forEach(function(g){var v=[].map.call(g.querySelectorAll('input,select,textarea'),function(i){return(i.type==='checkbox')?(i.checked?i.value:''):i.value.trim()}).filter(Boolean).join(', ');if(v)out.push('▪ '+g.dataset.l+': '+v)});if(src)out.push('▪ Ref: '+src);return out.join('\\r\\n\\r\\n')}
+f.addEventListener('submit',function(e){e.preventDefault();var c=f.elements.company.value.trim();location.href='mailto:__EMAIL__?subject='+encodeURIComponent(f.dataset.subject+' - '+c)+'&body='+encodeURIComponent(text());document.getElementById('after').hidden=false});
+document.getElementById('copy').addEventListener('click',function(){var b=this,t=b.textContent,d=function(m){b.textContent=m;setTimeout(function(){b.textContent=t},2000)};navigator.clipboard.writeText(text()).then(function(){d(b.dataset.ok)},function(){d(b.dataset.no)})})})();"""
+
+BOOK_T = {
+    "en": dict(
+        subject="Book a 20-minute call", name="Your name", company="Company", contact="Best phone or WhatsApp to reach you",
+        team="People in the company", teams=["1 to 9", "10 to 50", "51 to 200", "More than 200"],
+        run="What runs your work today?", runs=["Excel", "WhatsApp", "Email", "An accounting program", "An ERP or CRM", "Paper"],
+        pain="What wastes the most time?", pain_ph="For example: stock numbers never match, or quotes take two days",
+        when="Days and times that suit you", when_ph="For example: Sunday or Monday after 4 PM, Cairo time",
+        send="Write my booking email", copy="Copy my answers", ok="Copied", no="Copy failed", opt="optional",
+        hint=f"The button opens your email app with everything filled in. Press send there and the request reaches us.",
+        after=f"If no email opened, copy your answers and send them to {EMAIL}.",
+        priv="We use your answers only to prepare and arrange the call.", online="Pick a time", now="Pick a time now", now_p="Choose a free slot in our calendar. It takes about a minute.",
+        form="Or tell us about your work and we arrange the time"),
+    "ar": dict(
+        subject="حجز مكالمة 20 دقيقة", name="اسمك", company="اسم الشركة", contact="رقم موبايل أو واتساب نوصلك عليه",
+        team="عدد الموظفين", teams=["من 1 إلى 9", "من 10 إلى 50", "من 51 إلى 200", "أكثر من 200"],
+        run="الشغل ماشي على إيه النهارده؟", runs=["Excel", "واتساب", "إيميل", "برنامج حسابات", "نظام ERP أو CRM", "ورق"],
+        pain="إيه أكتر حاجة بتضيع وقتكم؟", pain_ph="مثلًا: أرقام المخزن عمرها ما بتطابق، أو عرض السعر بياخد يومين",
+        when="الأيام والمواعيد المناسبة لك", when_ph="مثلًا: الأحد أو الإثنين بعد 4 العصر بتوقيت القاهرة",
+        send="جهّز إيميل الحجز", copy="انسخ إجاباتي", ok="تم النسخ", no="لم يتم النسخ", opt="اختياري",
+        hint="الزر يفتح برنامج الإيميل عندك وكل البيانات مكتوبة. اضغط إرسال هناك ويوصلنا طلبك.",
+        after=f"لو الإيميل ما فتحش، انسخ إجاباتك وابعتها على {EMAIL}.",
+        priv="نستخدم إجاباتك للتجهيز للمكالمة وتحديد موعدها فقط.", online="اختار الموعد", now="اختار الموعد دلوقتي", now_p="اختار وقت فاضي من جدول مواعيدنا. بتاخد حوالي دقيقة.",
+        form="أو احكي لنا عن شغلك وإحنا نرتب الموعد"),
+}
+
+
+def book_form(lang):
+    t = BOOK_T[lang]
+    checks = "".join(f'<label class="pick"><input type="checkbox" name="tools" value="{r}"><span>{r}</span></label>' for r in t["runs"])
+    opts = "".join(f"<option>{o}</option>" for o in t["teams"])
+    online = f'''<div class="card pick-time"><h3>{t["now"]}</h3><p>{t["now_p"]}</p><div class="cta"><a class="btn gold" href="{BOOKING_URL}" rel="noopener">{t["online"]}</a></div></div>
+  <h3 class="or-form">{t["form"]}</h3>
+  ''' if BOOKING_URL else ""
+    return f'''{online}<form class="card form" id="book" data-subject="{t["subject"]}" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+  <div class="field" data-l="{t["name"]}"><label for="f-name">{t["name"]}</label><input id="f-name" name="name" autocomplete="name" required></div>
+  <div class="field" data-l="{t["company"]}"><label for="f-co">{t["company"]}</label><input id="f-co" name="company" autocomplete="organization" required></div>
+  <div class="field" data-l="{t["contact"]}"><label for="f-tel">{t["contact"]} <small>({t["opt"]})</small></label><input id="f-tel" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
+  <div class="field" data-l="{t["team"]}"><label for="f-team">{t["team"]}</label><select id="f-team" name="team">{opts}</select></div>
+  <fieldset class="field wide" data-l="{t["run"]}"><legend>{t["run"]}</legend><div class="picks">{checks}</div></fieldset>
+  <div class="field wide" data-l="{t["pain"]}"><label for="f-pain">{t["pain"]}</label><textarea id="f-pain" name="problem" rows="3" placeholder="{t["pain_ph"]}" required></textarea></div>
+  <div class="field wide" data-l="{t["when"]}"><label for="f-when">{t["when"]}</label><input id="f-when" name="when" placeholder="{t["when_ph"]}" required></div>
+  <div class="wide"><div class="cta"><button class="btn {"line" if BOOKING_URL else "gold"}" type="submit">{t["send"]}</button><button class="btn line" type="button" id="copy" data-ok="{t["ok"]}" data-no="{t["no"]}">{t["copy"]}</button></div>
+  <p class="note">{t["hint"]}</p><p class="note" id="after" role="status" hidden><b>{t["after"]}</b></p><p class="note">{t["priv"]}</p></div>
+</form>
+<script>{BOOK_JS.replace("__EMAIL__", EMAIL)}</script>'''
+
+
+BOOK_EN = page(
+    path="/book/", lang="en",
+    title="Book a free 20-minute system call | GO Matrix",
+    desc="Tell GO Matrix how your company works today. In a free 20-minute call we find what to put in a system first, then send you a one-page system map.",
+    h1="Twenty minutes, then a one-page map of your system",
+    lede="Show us how one order or job moves through your company today. GO Matrix (GoMatrix) will tell you which part to put in a system first, and which parts can wait. Free, and yours to keep.",
+    crumb=[("/", "GO Matrix"), ("/book/", "Book a call")],
+    cta='<a class="btn gold" href="#book">Book my call</a><a class="btn ghost" href="/ar/book/" lang="ar">بالعربي</a>',
+    alt={"en": "/book/", "ar": "/ar/book/", "x-default": "/book/"},
+    body=f'''<section><div class="wrap">
+  <div class="head"><h2>Choose how to book</h2><p>Both ways lead to the same free 20-minute call.</p></div>
+  {book_form("en")}
+</div></section>
+<section class="alt"><div class="wrap">
+  <div class="head"><h2>What happens on the call</h2></div>
+  {steps([
+      ("You walk us through one real job", "From the first request to the money collected. We listen for work that is typed twice or waits on one person."),
+      ("We show you the closest example", "A short look at a system that handles that kind of work. For freight forwarders, that is FreighMatrix."),
+      ("You get your system map", "One page by email: what to build first, what can wait, and what it would take."),
+  ])}
+</div></section>
+<section><div class="wrap">
+  <div class="head"><h2>Before you book</h2></div>
+  <div class="faq">
+    <details><summary>Is it really free?</summary><p>Yes. The call and the one-page map are free, and you can use the map with anyone. If you want us to build it, we send a written price first.</p></details>
+    <details><summary>Who should join?</summary><p>The owner or the manager who decides, plus the person who does the work every day if they can.</p></details>
+    <details><summary>What if a ready-made program is enough for us?</summary><p>Then we will say so. A custom system only makes sense when ready-made programs don't fit the way you work.</p></details>
+    <details><summary>Which languages and countries?</summary><p>Arabic or English, online, wherever your company is.</p></details>
+  </div>
+</div></section>''',
+    ld=[{"@type": "ContactPage", "url": URL + "/book/", "name": "Book a call with GO Matrix", "about": ORG, "inLanguage": "en"}])
+
+BOOK_AR = page(
+    path="/ar/book/", lang="ar",
+    title="احجز مكالمة مجانية 20 دقيقة | جو ماتريكس GO Matrix",
+    desc="احكِ لجو ماتريكس كيف تعمل شركتك اليوم. في مكالمة مجانية 20 دقيقة نحدد أول جزء يستحق نظامًا، ثم نرسل لك خريطة نظام من صفحة واحدة.",
+    h1="20 دقيقة، وبعدها خريطة نظام شركتك في صفحة واحدة",
+    lede="ورّينا إزاي أوردر أو شغلانة واحدة بتمشي في شركتك النهارده. جو ماتريكس (GoMatrix) هتقولك أنهي جزء تبدأ بيه، وأنهي جزء يستنى. مجانًا، والخريطة بتاعتك.",
+    crumb=[("/ar/", "جو ماتريكس"), ("/ar/book/", "احجز مكالمة")],
+    cta='<a class="btn gold" href="#book">احجز مكالمتي</a><a class="btn ghost" href="/book/" lang="en">In English</a>',
+    alt={"en": "/book/", "ar": "/ar/book/", "x-default": "/book/"},
+    body=f'''<section><div class="wrap">
+  <div class="head"><h2>احجز بالطريقة اللي تريحك</h2><p>الطريقتين بيوصلوك لنفس المكالمة المجانية، 20 دقيقة.</p></div>
+  {book_form("ar")}
+</div></section>
+<section class="alt"><div class="wrap">
+  <div class="head"><h2>إيه اللي بيحصل في المكالمة</h2></div>
+  {steps([
+      ("تحكي لنا عن شغلانة حقيقية", "من أول طلب العميل لحد ما الفلوس تتحصل. بندوّر على اللي بيتكتب مرتين أو واقف على شخص واحد."),
+      ("نوريك أقرب مثال", "نظرة سريعة على نظام بيعمل نفس نوع الشغل. لشركات الشحن الدولي، المثال هو FreighMatrix."),
+      ("توصلك خريطة نظامك", "صفحة واحدة على الإيميل: نبدأ بإيه، وإيه يستنى، ومحتاجين إيه عشان يتنفذ."),
+  ])}
+</div></section>
+<section><div class="wrap">
+  <div class="head"><h2>قبل ما تحجز</h2></div>
+  <div class="faq">
+    <details><summary>مجانًا فعلًا؟</summary><p>أيوه. المكالمة والخريطة مجانًا، وتقدر تستخدم الخريطة مع أي حد. لو حبيت نبني النظام، بنبعتلك سعر مكتوب الأول.</p></details>
+    <details><summary>مين يحضر المكالمة؟</summary><p>صاحب الشركة أو المدير اللي بياخد القرار، ومعاه الشخص اللي بيعمل الشغل كل يوم لو ينفع.</p></details>
+    <details><summary>ولو برنامج جاهز يكفينا؟</summary><p>هنقولك كده بصراحة. النظام المخصص بيفرق بس لما البرامج الجاهزة ما تمشيش مع طريقة شغلك.</p></details>
+    <details><summary>بأي لغة وفي أي بلد؟</summary><p>بالعربي أو الإنجليزي، أونلاين، وشركتك في أي مكان.</p></details>
+  </div>
+</div></section>''',
+    ld=[{"@type": "ContactPage", "url": URL + "/ar/book/", "name": "احجز مكالمة مع جو ماتريكس", "about": ORG, "inLanguage": "ar"}])
+
+for rel, html in [("about", ABOUT), ("services", SERVICES), ("freighmatrix", FREIGHMATRIX), ("ar", AR),
+                  ("book", BOOK_EN), ("ar/book", BOOK_AR)]:
     out = SITE / rel / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding="utf-8")

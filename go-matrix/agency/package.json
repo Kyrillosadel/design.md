@@ -1,0 +1,9 @@
+{
+  "name": "go-matrix-agency",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "agency": "node agency.mjs"
+  }
+}
