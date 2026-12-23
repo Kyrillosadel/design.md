@@ -575,7 +575,7 @@
     "paused": false
   },
   "convert": {
-    "name": "CONVERT",
+    "name": "Mina",
     "title": "Conversion Specialist",
     "group": "Distribution",
     "tier": "strong",
@@ -627,7 +627,7 @@
     "paused": false
   },
   "sales": {
-    "name": "SALES",
+    "name": "George",
     "title": "Lead Generation",
     "group": "Distribution",
     "tier": "strong",
@@ -682,7 +682,7 @@
     "paused": false
   },
   "oracle": {
-    "name": "ORACLE",
+    "name": "Ramy",
     "title": "Marketing Analytics",
     "group": "Measurement",
     "tier": "economical",
@@ -731,7 +731,7 @@
     "paused": false
   },
   "evolve": {
-    "name": "EVOLVE",
+    "name": "Michael",
     "title": "Optimization Engineer",
     "group": "Measurement",
     "tier": "strong",
