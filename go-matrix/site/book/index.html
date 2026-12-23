@@ -46,7 +46,9 @@
 </header>
 <main>
 <section><div class="wrap">
-  <div class="head"><h2>Tell us a little first</h2><p>Your answers let us spend the call on your work, not on introductions.</p></div>
+  <div class="head"><h2>Choose how to book</h2><p>Both ways lead to the same free 20-minute call.</p></div>
+  <div class="card pick-time"><h3>Pick a time now</h3><p>Choose a free slot in our calendar. It takes about a minute.</p><div class="cta"><a class="btn gold" href="https://gomatrix.zohobookings.com/5022517000000044045" rel="noopener">Pick a time</a></div></div>
+  <h3 class="or-form">Or tell us about your work and we arrange the time</h3>
   <form class="card form" id="book" data-subject="Book a 20-minute call" action="mailto:info@gomatrixco.com" method="post" enctype="text/plain">
   <div class="field" data-l="Your name"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
   <div class="field" data-l="Company"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization" required></div>
@@ -55,7 +57,7 @@
   <fieldset class="field wide" data-l="What runs your work today?"><legend>What runs your work today?</legend><div class="picks"><label class="pick"><input type="checkbox" name="tools" value="Excel"><span>Excel</span></label><label class="pick"><input type="checkbox" name="tools" value="WhatsApp"><span>WhatsApp</span></label><label class="pick"><input type="checkbox" name="tools" value="Email"><span>Email</span></label><label class="pick"><input type="checkbox" name="tools" value="An accounting program"><span>An accounting program</span></label><label class="pick"><input type="checkbox" name="tools" value="An ERP or CRM"><span>An ERP or CRM</span></label><label class="pick"><input type="checkbox" name="tools" value="Paper"><span>Paper</span></label></div></fieldset>
   <div class="field wide" data-l="What wastes the most time?"><label for="f-pain">What wastes the most time?</label><textarea id="f-pain" name="problem" rows="3" placeholder="For example: stock numbers never match, or quotes take two days" required></textarea></div>
   <div class="field wide" data-l="Days and times that suit you"><label for="f-when">Days and times that suit you</label><input id="f-when" name="when" placeholder="For example: Sunday or Monday after 4 PM, Cairo time" required></div>
-  <div class="wide"><div class="cta"><button class="btn gold" type="submit">Write my booking email</button><button class="btn line" type="button" id="copy" data-ok="Copied" data-no="Copy failed">Copy my answers</button></div>
+  <div class="wide"><div class="cta"><button class="btn line" type="submit">Write my booking email</button><button class="btn line" type="button" id="copy" data-ok="Copied" data-no="Copy failed">Copy my answers</button></div>
   <p class="note">The button opens your email app with everything filled in. Press send there and the request reaches us.</p><p class="note" id="after" role="status" hidden><b>If no email opened, copy your answers and send them to info@gomatrixco.com.</b></p><p class="note">We use your answers only to prepare and arrange the call.</p></div>
 </form>
 <script>(function(){var f=document.getElementById('book'),q=new URLSearchParams(location.search),src=(q.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24);

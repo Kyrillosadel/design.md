@@ -331,7 +331,7 @@ Full-width colour bands with content centred in a 1240px column. Gutters are 16p
 
 The page order is: hero (headline, CTAs, animated logo), ticker of system types, system builder, before/after board, products, how we work (3 steps), contact, footer. Inner pages (About, What we build, FreighMatrix, Arabic) share one layout from `site/site.css`: a maroon header band with the nav, an H1 and a lede; content sections on the page surface, alternating with `surface-container`; a maroon contact band; then the footer. Every page links to the others from the nav and footer, and its title starts with what the page is about followed by "GO Matrix". Inner pages follow the system theme and need no JavaScript, except the booking page, whose form uses a small inline script to write the email.
 
-**Booking pages** (`/book/` and `/ar/book/`) are where every "book a call" button leads. They hold one offer, one form and one action, with no links to other offers in the page body.
+**Booking pages** (`/book/` and `/ar/book/`) are where every "book a call" button leads. They hold one offer and one goal, with no links to other offers in the page body. When an online calendar is set, a card with the page's gold button ("Pick a time") comes first, then an `h3` that introduces the form as the second way, `lg` apart. The form's own button is outlined, so only one gold button competes for attention.
 
 Grids use `repeat(auto-fill, minmax(min(100%, Npx), 1fr))` so buttons and cards rewrap on any screen. Media keeps fixed aspect ratios: logo 1/1, video 16/9, board 5/3.4 (stacked on phones).
 

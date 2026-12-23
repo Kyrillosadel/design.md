@@ -397,7 +397,7 @@ AR = page(
 # ---------------------------------------------------------------- Booking
 # Paste the online calendar link here (for example a Zoho Bookings page) once it exists.
 # While it is empty, the form writes a complete email that the visitor sends.
-BOOKING_URL = ""
+BOOKING_URL = "https://gomatrix.zohobookings.com/5022517000000044045"
 
 BOOK_JS = """(function(){var f=document.getElementById('book'),q=new URLSearchParams(location.search),src=(q.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24);
 function text(){var out=[];f.querySelectorAll('[data-l]').forEach(function(g){var v=[].map.call(g.querySelectorAll('input,select,textarea'),function(i){return(i.type==='checkbox')?(i.checked?i.value:''):i.value.trim()}).filter(Boolean).join(', ');if(v)out.push('▪ '+g.dataset.l+': '+v)});if(src)out.push('▪ Ref: '+src);return out.join('\\r\\n\\r\\n')}
@@ -414,7 +414,8 @@ BOOK_T = {
         send="Write my booking email", copy="Copy my answers", ok="Copied", no="Copy failed", opt="optional",
         hint=f"The button opens your email app with everything filled in. Press send there and the request reaches us.",
         after=f"If no email opened, copy your answers and send them to {EMAIL}.",
-        priv="We use your answers only to prepare and arrange the call.", online="Pick a time online"),
+        priv="We use your answers only to prepare and arrange the call.", online="Pick a time", now="Pick a time now", now_p="Choose a free slot in our calendar. It takes about a minute.",
+        form="Or tell us about your work and we arrange the time"),
     "ar": dict(
         subject="حجز مكالمة 20 دقيقة", name="اسمك", company="اسم الشركة", contact="رقم موبايل أو واتساب نوصلك عليه",
         team="عدد الموظفين", teams=["من 1 إلى 9", "من 10 إلى 50", "من 51 إلى 200", "أكثر من 200"],
@@ -424,7 +425,8 @@ BOOK_T = {
         send="جهّز إيميل الحجز", copy="انسخ إجاباتي", ok="تم النسخ", no="لم يتم النسخ", opt="اختياري",
         hint="الزر يفتح برنامج الإيميل عندك وكل البيانات مكتوبة. اضغط إرسال هناك ويوصلنا طلبك.",
         after=f"لو الإيميل ما فتحش، انسخ إجاباتك وابعتها على {EMAIL}.",
-        priv="نستخدم إجاباتك للتجهيز للمكالمة وتحديد موعدها فقط.", online="اختر الموعد أونلاين"),
+        priv="نستخدم إجاباتك للتجهيز للمكالمة وتحديد موعدها فقط.", online="اختار الموعد", now="اختار الموعد دلوقتي", now_p="اختار وقت فاضي من جدول مواعيدنا. بتاخد حوالي دقيقة.",
+        form="أو احكي لنا عن شغلك وإحنا نرتب الموعد"),
 }
 
 
@@ -432,8 +434,10 @@ def book_form(lang):
     t = BOOK_T[lang]
     checks = "".join(f'<label class="pick"><input type="checkbox" name="tools" value="{r}"><span>{r}</span></label>' for r in t["runs"])
     opts = "".join(f"<option>{o}</option>" for o in t["teams"])
-    online = f'<a class="btn gold" href="{BOOKING_URL}">{t["online"]}</a>' if BOOKING_URL else ""
-    return f'''<form class="card form" id="book" data-subject="{t["subject"]}" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+    online = f'''<div class="card pick-time"><h3>{t["now"]}</h3><p>{t["now_p"]}</p><div class="cta"><a class="btn gold" href="{BOOKING_URL}" rel="noopener">{t["online"]}</a></div></div>
+  <h3 class="or-form">{t["form"]}</h3>
+  ''' if BOOKING_URL else ""
+    return f'''{online}<form class="card form" id="book" data-subject="{t["subject"]}" action="mailto:{EMAIL}" method="post" enctype="text/plain">
   <div class="field" data-l="{t["name"]}"><label for="f-name">{t["name"]}</label><input id="f-name" name="name" autocomplete="name" required></div>
   <div class="field" data-l="{t["company"]}"><label for="f-co">{t["company"]}</label><input id="f-co" name="company" autocomplete="organization" required></div>
   <div class="field" data-l="{t["contact"]}"><label for="f-tel">{t["contact"]} <small>({t["opt"]})</small></label><input id="f-tel" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
@@ -441,7 +445,7 @@ def book_form(lang):
   <fieldset class="field wide" data-l="{t["run"]}"><legend>{t["run"]}</legend><div class="picks">{checks}</div></fieldset>
   <div class="field wide" data-l="{t["pain"]}"><label for="f-pain">{t["pain"]}</label><textarea id="f-pain" name="problem" rows="3" placeholder="{t["pain_ph"]}" required></textarea></div>
   <div class="field wide" data-l="{t["when"]}"><label for="f-when">{t["when"]}</label><input id="f-when" name="when" placeholder="{t["when_ph"]}" required></div>
-  <div class="wide"><div class="cta">{online}<button class="btn {"line" if BOOKING_URL else "gold"}" type="submit">{t["send"]}</button><button class="btn line" type="button" id="copy" data-ok="{t["ok"]}" data-no="{t["no"]}">{t["copy"]}</button></div>
+  <div class="wide"><div class="cta"><button class="btn {"line" if BOOKING_URL else "gold"}" type="submit">{t["send"]}</button><button class="btn line" type="button" id="copy" data-ok="{t["ok"]}" data-no="{t["no"]}">{t["copy"]}</button></div>
   <p class="note">{t["hint"]}</p><p class="note" id="after" role="status" hidden><b>{t["after"]}</b></p><p class="note">{t["priv"]}</p></div>
 </form>
 <script>{BOOK_JS.replace("__EMAIL__", EMAIL)}</script>'''
@@ -457,7 +461,7 @@ BOOK_EN = page(
     cta='<a class="btn gold" href="#book">Book my call</a><a class="btn ghost" href="/ar/book/" lang="ar">بالعربي</a>',
     alt={"en": "/book/", "ar": "/ar/book/", "x-default": "/book/"},
     body=f'''<section><div class="wrap">
-  <div class="head"><h2>Tell us a little first</h2><p>Your answers let us spend the call on your work, not on introductions.</p></div>
+  <div class="head"><h2>Choose how to book</h2><p>Both ways lead to the same free 20-minute call.</p></div>
   {book_form("en")}
 </div></section>
 <section class="alt"><div class="wrap">
@@ -489,7 +493,7 @@ BOOK_AR = page(
     cta='<a class="btn gold" href="#book">احجز مكالمتي</a><a class="btn ghost" href="/book/" lang="en">In English</a>',
     alt={"en": "/book/", "ar": "/ar/book/", "x-default": "/book/"},
     body=f'''<section><div class="wrap">
-  <div class="head"><h2>عرّفنا على شغلك الأول</h2><p>إجاباتك بتخلي المكالمة كلها عن شغلك، مش عن التعارف.</p></div>
+  <div class="head"><h2>احجز بالطريقة اللي تريحك</h2><p>الطريقتين بيوصلوك لنفس المكالمة المجانية، 20 دقيقة.</p></div>
   {book_form("ar")}
 </div></section>
 <section class="alt"><div class="wrap">
