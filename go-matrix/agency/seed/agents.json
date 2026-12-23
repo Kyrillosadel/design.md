@@ -1,6 +1,6 @@
 {
   "alex": {
-    "name": "ALEX",
+    "name": "Mikha",
     "title": "Chief Marketing Officer",
     "group": "Leadership",
     "tier": "strong",
@@ -64,7 +64,7 @@
     "paused": false
   },
   "victoria": {
-    "name": "VICTORIA",
+    "name": "John",
     "title": "Head of Growth",
     "group": "Leadership",
     "tier": "strong",
@@ -118,7 +118,7 @@
     "paused": false
   },
   "atlas": {
-    "name": "ATLAS",
+    "name": "Joseph",
     "title": "Market Research Analyst",
     "group": "Research",
     "tier": "strong",
@@ -165,7 +165,7 @@
     "paused": false
   },
   "trend": {
-    "name": "TREND",
+    "name": "Kero",
     "title": "Social and Trend Intelligence",
     "group": "Research",
     "tier": "economical",
@@ -208,7 +208,7 @@
     "paused": false
   },
   "psycho": {
-    "name": "PSYCHO",
+    "name": "Youssef",
     "title": "Buyer Psychology",
     "group": "Research",
     "tier": "strong",
@@ -255,7 +255,7 @@
     "paused": false
   },
   "nova": {
-    "name": "NOVA",
+    "name": "Mark",
     "title": "Creative Director",
     "group": "Creative",
     "tier": "strong",
@@ -306,7 +306,7 @@
     "paused": false
   },
   "hook": {
-    "name": "HOOK",
+    "name": "Karim",
     "title": "Content Strategist",
     "group": "Creative",
     "tier": "strong",
@@ -350,7 +350,7 @@
     "paused": false
   },
   "script": {
-    "name": "SCRIPT",
+    "name": "Mariam",
     "title": "Writer",
     "group": "Creative",
     "tier": "strong",
@@ -396,7 +396,7 @@
     "paused": false
   },
   "motion": {
-    "name": "MOTION",
+    "name": "Maro",
     "title": "Video Director",
     "group": "Creative",
     "tier": "economical",
@@ -438,7 +438,7 @@
     "paused": false
   },
   "design": {
-    "name": "DESIGN",
+    "name": "Jessica",
     "title": "Visual Designer",
     "group": "Creative",
     "tier": "economical",
@@ -480,7 +480,7 @@
     "paused": false
   },
   "social": {
-    "name": "SOCIAL",
+    "name": "Loula",
     "title": "Social Media Manager",
     "group": "Distribution",
     "tier": "economical",
@@ -530,7 +530,7 @@
     "paused": false
   },
   "seo": {
-    "name": "SEO",
+    "name": "Sandra",
     "title": "Search and Discovery",
     "group": "Distribution",
     "tier": "economical",
