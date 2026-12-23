@@ -11,7 +11,7 @@ The live registry, with status and errors, is in the command center under Connec
 | Website hosting | gomatrixco.com on Cloudflare Pages | Partly | Owner's sign-in on their computer | Backup and approval before each deploy |
 | Google Search Console | Searches that show the site | Partly | Verified by the owner | The agency cannot read it directly |
 | Zoho Bookings | Times and confirmed calls | **Missing** | A public booking page made by the owner | Free plan: one person, one event type, one calendar |
-| Cloudflare Web Analytics | Visits and referrers | **Missing** | Owner's Cloudflare dashboard | Free, no personal tracking |
+| Cloudflare Web Analytics | Visits and referrers | Partly connected: counting since 23 December 2026, read in the dashboard | Owner's Cloudflare dashboard | Free, no personal tracking |
 | YouTube, X | Longer demos, posts | Missing | Not needed for the first sprint | X needs a free Buffer channel |
 | TikTok, all ads | | Off | The owner's decision | Spending limit is zero |
 
@@ -22,7 +22,7 @@ The live registry, with status and errors, is in the command center under Connec
 2. Create one event: 20 minutes, online, with company name and "What wastes the most time?" as questions.
 3. Send the public link in the project. It goes into `BOOKING_URL` in `go-matrix/build_pages.py`, and the pages are built again.
 
-**Cloudflare Web Analytics.** Without it, nobody knows which post brings visitors.
+**Cloudflare Web Analytics.** On since 23 December 2026. It shows which sites bring visitors. How it was turned on:
 1. Open the Cloudflare dashboard, then Workers and Pages, then the project `gomatrix`.
 2. Open Metrics and turn on Web Analytics. It starts with the next deploy.
 
