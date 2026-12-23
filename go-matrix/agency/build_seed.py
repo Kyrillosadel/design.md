@@ -2,6 +2,7 @@
 import json, pathlib
 
 # The first argument is the permanent id used by permissions, workflows and the log. The second is the display name.
+# Mind the id "nova": it is the Creative Director (Mark). The agent called "Nova" has the id "design".
 # "Kero" is an agent here; the owner is always recorded as "owner", and no agent can act as the owner.
 COMMON = "Log every action. Retry a failed tool call at most twice, then mark the task failed with the reason and stop."
 R = {}
@@ -69,7 +70,7 @@ a("motion", "Maro", "Video Director", "Creative", "economical",
   ["Script", "Brand assets"], ["Storyboards", "Video files"],
   ["config", "products", "knowledge", "content"], ["asset.write"],
   ["Share of viewers who reach the end, where reported"], [("nova", "A cut is ready to check")], "Paid generation stays off while the spending limit is zero.")
-a("design", "Jessica", "Visual Designer", "Creative", "economical",
+a("design", "Nova", "Visual Designer", "Creative", "economical",
   "Makes pictures, carousels and page designs from DESIGN.md.",
   ["Post pictures and thumbnails", "Templates", "Product visuals with sample data labelled"],
   ["Brief and copy", "DESIGN.md"], ["Image files", "Templates"],

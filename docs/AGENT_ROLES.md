@@ -118,7 +118,7 @@ Writes every word people read or hear, in English, Egyptian Arabic and Modern St
 - **Reads:** config, products, knowledge, research, content
 - **May do:** `script.write`, `task.write`
 - **Measured by:** Copy that passes the quality check the first time
-- **Hands to:** Jessica when: the format needs a picture; Maro when: the format needs a video
+- **Hands to:** Nova when: the format needs a picture; Maro when: the format needs a video
 - **Escalates:** An unclear product capability is asked, not assumed.
 - **Model:** strong
 
@@ -136,7 +136,7 @@ Turns scripts into storyboards and finished video with free tools.
 - **Escalates:** Paid generation stays off while the spending limit is zero.
 - **Model:** economical
 
-### Jessica, Visual Designer
+### Nova, Visual Designer
 
 Makes pictures, carousels and page designs from DESIGN.md.
 
