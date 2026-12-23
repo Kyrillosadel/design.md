@@ -1,0 +1,8 @@
+{
+  "controls": { "agency": true, "publishing": true, "outreach": false },
+  "limits": { "moneyPerMonth": 0, "runsPerDay": 6, "runsPerWorkflowPerDay": 2, "retries": 2, "failuresBeforeStop": 3, "itemsPerRun": 10 },
+  "permissions": {},
+  "brand": { "name": "GO Matrix", "email": "info@gomatrixco.com", "website": "https://www.gomatrixco.com", "languages": ["English", "Egyptian Arabic", "Modern Standard Arabic"], "rules": ["Company pages only, never personal profiles", "Contact details end every social caption and video", "No phone number or address on the website", "No client names, results or promises that are not confirmed", "Links go in the first comment in groups"] },
+  "models": { "strong": "Strategy, research and Arabic copy", "economical": "Sorting, number collection and formatting", "note": "Agents run inside the owner's existing Claude plan, so there is no charge per run" },
+  "retention": { "leads": "Delete a lead's contact details after 12 months without contact, or at once when asked", "audit": "Keep for 24 months", "metrics": "Keep" }
+}

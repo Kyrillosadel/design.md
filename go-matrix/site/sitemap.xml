@@ -15,4 +15,6 @@
   <url><loc>https://www.gomatrixco.com/about/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.gomatrixco.com/services/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.gomatrixco.com/freighmatrix/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.gomatrixco.com/book/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.gomatrixco.com/book/"/><xhtml:link rel="alternate" hreflang="ar" href="https://www.gomatrixco.com/ar/book/"/><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.gomatrixco.com/ar/book/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.gomatrixco.com/book/"/><xhtml:link rel="alternate" hreflang="ar" href="https://www.gomatrixco.com/ar/book/"/><lastmod>2026-12-23</lastmod></url>
 </urlset>
