@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GO Matrix marketing command center</title>
+<meta name="claude:search" content="The private control room for GO Matrix's marketing agency: approve posts, follow leads through a pipeline, see campaigns, research with sources, results, the sixteen AI team members, connections and spending limits. Maroon and gold brand look, works on a phone. Also known as a marketing dashboard, CRM board or agency back office.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap">
+<style>
+/* Values come from go-matrix/DESIGN.md */
+:root{color-scheme:light dark;--bg:light-dark(#F5F1F2,#1C1317);--soft:light-dark(#EDE5E7,#241A1F);--card:light-dark(#fff,#2C2026);--ink:light-dark(#17141A,#F6EFF1);--mute:light-dark(#62555B,#BBAAB1);--line:light-dark(#DCCFD3,#3E2F36);--hero:light-dark(#7A1C2B,#140D10);--on:#F6EFF1;--gold:#E6B94B;--gold-ink:#2A1A08;--mark:light-dark(#7A1C2B,#E6B94B);--bad:light-dark(#B3261E,#FFB4AB)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}h3,p,dd,li{overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Cairo,sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,52px);font-weight:800}h2{font-size:clamp(22px,3vw,32px);font-weight:800}h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:70ch}a{color:inherit}ul,ol{margin:0;padding-inline-start:20px}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
+header{background:var(--hero);color:var(--on);padding-block:20px 40px}
+.brand{font:800 18px/1 Montserrat,sans-serif;letter-spacing:.02em}
+nav{display:flex;gap:4px;overflow-x:auto;margin:16px 0 32px}
+nav a{flex:none;padding:11px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--gold);color:var(--gold-ink)}
+header p{margin-top:12px;font-size:18px}
+main{padding-block:40px 72px;display:grid;gap:48px}
+section{display:grid;gap:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--card);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 16px}
+.nums b{display:block;font:800 38px/1.1 Montserrat,sans-serif}.nums b.na{font-size:18px;line-height:42px;color:var(--mute)}
+.nums span{display:block;font-weight:600;font-size:15px}
+small,.m{color:var(--mute);font-size:14px}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft)}
+.tag.on{background:var(--gold);color:var(--gold-ink)}.tag.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.b{font:600 15px/1.25 Inter,Cairo,sans-serif;min-height:44px;padding:10px 18px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.go{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:16px/1.4 Inter,Cairo,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:#7A1C2B;flex:none}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}label.t{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:end}form .f{grid-column:1/-1}
+.copy{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:14px;max-height:420px;overflow:auto;overflow-wrap:anywhere}
+[dir=rtl]{font-family:Cairo,sans-serif;line-height:1.8}
+.post{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.post img{width:100%;border-radius:8px;display:block}
+@media(min-width:760px){.post.pic{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:12px;align-items:center;font-size:15px;padding:5px 0}
+.bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--mark)}
+.bar b{font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:32px;font-size:15px}details>*+*{margin-top:10px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:start;color:var(--mute);font-size:14px}th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.list>*{padding:10px 0;border-bottom:1px solid var(--line)}.list>:last-child{border:0}
+#say{position:fixed;inset:auto 16px 16px;margin:auto;max-width:560px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;font-weight:600;z-index:9}
+#say:empty{display:none}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="brand">GO MATRIX</div><nav id="nav" aria-label="Sections"></nav><h1 id="title">Marketing command center</h1><p id="lede">Loading the agency's records.</p></div></header>
+<main class="w" id="main"></main>
+<div id="say" role="status"></div>
+<script type="module">
+import * as c from './core.js'
+{
+const $ = id => document.getElementById(id)
+const esc = v => String(v ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x])
+const S = Object.fromEntries(Object.keys(c.COLLECTIONS).map(k => [k, {}]))
+let db = null, owner = false, draft = {}, opened = {}, busy = false, sayTimer, fresh = new Set(), dead = ''
+const rows = k => Object.entries(S[k]).map(([id, d]) => ({ id, ...d }))
+const day = s => s ? new Date(s.length === 10 ? s + 'T12:00' : s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''
+const time = s => s ? new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
+const words = s => { const t = String(s ?? '').replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1) }
+const tag = (t, k = '') => `<span class="tag ${k}">${esc(t)}</span>`
+const link = (u, t) => /^https:\/\//.test(u ?? '') ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t ?? new URL(u).hostname.replace('www.', ''))}</a>` : esc(t ?? u)
+const text = d => `<div class="copy" dir="${d.language?.startsWith('ar') ? 'rtl' : 'ltr'}">${esc(d.copy)}</div>`
+const list = xs => `<ul>${(xs ?? []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+const more = (id, title, html) => `<details data-d="${esc(id)}" ${opened[id] ? 'open' : ''}><summary>${esc(title)}</summary>${html}</details>`
+const none = t => `<p class="m">${esc(t)}</p>`
+const sec = (h, html, sub = '') => `<section><h2>${esc(h)}</h2>${sub ? `<p class="m">${esc(sub)}</p>` : ''}${html}</section>`
+const field = (id, label, extra = '') => `<label for="${id}">${esc(label)}<input id="${id}" data-f value="${esc(draft[id])}" ${extra}></label>`
+const pick = (id, label, opts) => `<label for="${id}">${esc(label)}<select id="${id}" data-f>${opts.map(([v, t]) => `<option value="${esc(v)}" ${draft[id] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`
+const btn = (act, label, args = '', cls = '') => `<button class="${cls}" data-act="${act}" data-a="${esc(args)}" ${owner && !busy ? '' : 'disabled'}>${esc(label)}</button>`
+const nums = ks => `<div class="nums">${ks.map(k => `<div><b class="${k.value === null ? 'na' : ''}">${k.value === null ? 'Not measured' : esc(typeof k.value === 'number' ? k.value.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : k.value)}</b><span>${esc(k.label)}</span><small>${esc(k.note)}</small></div>`).join('')}</div>`
+const bars = xs => { const top = Math.max(1, ...xs.map(x => x[1] ?? 0)); return `<div>${xs.map(([l, v, t]) => `<div class="bar" title="${esc(t ?? '')}"><span>${esc(l)}</span><i style="width:${v ? Math.max(1, v / top * 100) : 0}%"></i><b>${v === null ? 'Not measured' : esc(v)}</b></div>`).join('')}</div>` }
+const pic = d => (d.assets ?? []).filter(a => /^posts\/[\w-]+\.(jpg|png)$/.test(a)).map(a => `<img src="${a}" alt="${esc(d.assetNote || d.title)}" loading="lazy">`).join('')
+
+function approval(a) {
+  const [k, id] = a.ref.split('/'), d = S[k]?.[id]
+  if (!d) return ''
+  const body = k === 'content'
+    ? `<div class="post ${pic(d) ? 'pic' : ''}"><div>${pic(d)}</div><div class="card" style="padding:0">${text(d)}${d.english ? more('en' + id, 'In English', `<div class="copy">${esc(d.english)}</div>`) : ''}<dl><dt>Where</dt><dd>${esc(d.platform)} page</dd><dt>When</dt><dd>${esc(d.when ? time(d.when) : 'Not set')}</dd><dt>For</dt><dd>${esc(d.audience)}, ${esc(d.market)}</dd><dt>Why</dt><dd>${esc(d.why)}</dd>${d.blockedBy ? `<dt>Waits for</dt><dd>${esc(d.blockedBy)}</dd>` : ''}</dl></div></div>`
+    : `<div class="copy">${esc(d.outreach?.body)}</div><p class="m">To ${esc(d.company)}, ${esc(d.contact?.email ?? 'no address')}. Based on: ${esc(d.outreach?.basedOn?.join('; '))}</p>`
+  return `<article class="card"><div class="row">${tag(c.EXTERNAL_ACTIONS[a.action], 'on')}<small>Asked by ${esc(S.agents[a.requestedBy]?.name ?? a.requestedBy)}, ${time(a.requestedAt)}</small></div><h3>${esc(a.summary)}</h3>${body}
+  ${field('n-' + a.id, 'Note for the team (optional)')}<div class="row">${btn('approve', 'Approve this version', a.id, 'go')}${btn('reject', 'Send back', a.id)}</div></article>`
+}
+const waiting = () => rows('approvals').filter(a => a.status === 'waiting').sort((a, b) => (S.content[a.ref.split('/')[1]]?.when ?? '').localeCompare(S.content[b.ref.split('/')[1]]?.when ?? ''))
+
+const contentCard = d => {
+  const s = d.adopted ? null : c.scoreIdea(d.factors, c.learnedLift(S, d).lift), why = !d.adopted && ['waiting', 'approved', 'scheduled'].includes(d.stage) ? c.whyNotPublish(S, d.id) : null, lint = d.copy ? c.lintContent(d) : []
+  return `<article class="card"><div class="row">${tag(words(d.stage), d.stage === 'waiting' ? 'on' : '')}${tag(d.platform)}${tag(d.language)}</div><h3>${esc(d.title)}</h3><p>${esc(d.why)}</p>
+  ${s ? `<div class="row"><small>Sales potential ${s.sales}</small><small>Reach potential ${s.reach}</small><small>Priority ${s.priority}</small></div>` : ''}
+  ${why ? `<p class="m">Cannot go out yet: ${esc(why)}</p>` : ''}${d.ownerNote ? `<p class="m">Your note: ${esc(d.ownerNote)}</p>` : ''}
+  ${more('c' + d.id, 'Brief, text and checks', `<dl><dt>Pillar</dt><dd>${esc(d.pillar)}</dd><dt>For</dt><dd>${esc(d.audience)}, ${esc(d.market)}</dd><dt>Opening</dt><dd>${esc(d.hook)}</dd><dt>Next step</dt><dd>${esc(d.cta)}</dd><dt>Date</dt><dd>${esc(d.when ? time(d.when) : 'Not set')}</dd>${d.brief ? `<dt>Message</dt><dd>${esc(d.brief.message)}</dd><dt>Look</dt><dd>${esc(d.brief.look)}</dd>` : ''}${d.lesson ? `<dt>Lesson</dt><dd>${esc(d.lesson)}</dd>` : ''}</dl>${pic(d)}${d.copy ? text(d) : ''}${lint.length ? list(lint.map(p => p.text)) : ''}${d.url ? `<p>${link(d.url, 'Open the post')}</p>` : ''}`)}</article>`
+}
+
+const views = {
+  overview: ['Overview', () => {
+    const k = c.kpis(S), w = waiting(), rec = c.recommend(S), act = rows('campaigns').filter(x => x.status !== 'finished')
+    return [w.length ? `${w.length} thing${w.length > 1 ? 's need' : ' needs'} your decision` : 'Nothing is waiting for you', 'Revenue first: enquiries, booked calls and deals. Reach comes second.',
+      (w.length ? `<section>${w.map(approval).join('')}</section>` : '')
+      + sec('The path to revenue', nums([k.inbound, k.booked, k.opportunities, k.proposals, k.won, k.revenue, k.spend]))
+      + sec('What to do next', `<ol class="card" style="padding-inline-start:40px">${rec.map(r => `<li><b>${esc(r.text)}</b><br><small>${esc(r.why)}</small></li>`).join('')}</ol>`)
+      + sec('Campaigns', `<div class="grid">${act.map(x => `<article class="card"><div class="row">${tag(words(x.status), x.status === 'active' ? 'on' : '')}</div><h3>${esc(x.name)}</h3><p>${esc(x.objective)}</p></article>`).join('') || none('No campaign yet.')}</div>`)]
+  }],
+  team: ['AI team', () => {
+    const groups = [...new Set(rows('agents').map(a => a.group))].sort((a, b) => ['Leadership', 'Research', 'Creative', 'Distribution', 'Measurement'].indexOf(a) - ['Leadership', 'Research', 'Creative', 'Distribution', 'Measurement'].indexOf(b)), tasks = rows('tasks').sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    return ['Sixteen specialists, one goal', 'Each one sees only the records its job needs, and none can approve its own work.',
+      sec('Give the team a task', `<form class="card" data-form="task">${pick('t-agent', 'Who', rows('agents').map(a => [a.id, `${a.name}, ${a.title}`]))}<label class="f" for="t-title">What do you need?<textarea id="t-title" data-f rows="2" required>${esc(draft['t-title'])}</textarea></label><div class="f row"><button class="go" ${owner ? '' : 'disabled'}>Add the task</button><small>Tasks are picked up in the Sunday run, or sooner when you write in the project.</small></div></form>
+      <div class="list">${tasks.slice(0, 20).map(t => `<div class="row"><span style="flex:1 1 220px">${esc(t.title)}${t.result ? `<br><small>${esc(t.result)}</small>` : ''}</span><small>${esc(S.agents[t.agent]?.name)}</small>${tag(words(t.status), t.status === 'failed' ? 'bad' : '')}${t.status === 'queued' ? btn('cancel', 'Cancel', t.id) : ''}</div>`).join('') || none('No tasks yet.')}</div>`)
+      + groups.map(g => sec(g, `<div class="grid">${rows('agents').filter(a => a.group === g).map(a => {
+        const log = c.auditLog(S).filter(x => x.actor === a.id), errs = rows('tasks').filter(t => t.agent === a.id && t.status === 'failed').length, now = rows('tasks').find(t => t.agent === a.id && t.status === 'working')
+        return `<article class="card"><div class="row">${tag(a.paused ? 'Paused' : now ? 'Working' : 'Ready', now ? 'on' : '')}${errs ? tag(`${errs} failed`, 'bad') : ''}</div><h3>${esc(a.name)}</h3><p><b>${esc(a.title)}</b></p><p>${esc(a.scope)}</p><small>${log.length ? `Last: ${esc(log[0].action)} on ${esc(S[log[0].ref.split('/')[0]]?.[log[0].ref.split('/')[1]]?.title ?? log[0].ref)}, ${time(log[0].at)}` : 'No work recorded yet'}</small>
+        ${more('a' + a.id, 'Role, measures and access', `<p><b>Does</b></p>${list(a.does)}<p><b>Receives</b></p>${list(a.inputs)}<p><b>Delivers</b></p>${list(a.outputs)}<p><b>Measured by</b></p>${list(a.kpis)}<p><b>Hands to</b></p>${list(a.handoff.map(h => `${S.agents[h.to]?.name}: ${h.when}`))}<p><b>Reads</b> ${esc(a.reads.join(', '))}</p><p><b>May do</b> ${esc(a.actions.join(', '))}</p><p><b>When something fails</b> ${esc(a.errors)}</p><p><b>Escalates</b> ${esc(a.escalate)}</p>`)}</article>`
+      }).join('')}</div>`)).join('')
+      + sec('Workflows', `<div class="grid">${Object.entries(S.config.workflows ?? {}).map(([id, f]) => { const stop = c.whyNotRun(S, id, Date.now()); return `<article class="card"><h3>${esc(f.name)}</h3><small>${esc(f.schedule)}. Ends with: ${esc(f.ends)}</small><ol>${f.steps.map(([who, what]) => `<li>${esc(S.agents[who]?.name)}: ${esc(what)}</li>`).join('')}</ol>${stop ? `<p class="m">${esc(stop)}</p>` : ''}${stop?.startsWith('Stopped') ? btn('clear', 'Allow it to run again', id) : ''}</article>` }).join('')}</div>`)]
+  }],
+  research: ['Research', () => ['What we know, and how surely', 'Facts carry a source. Estimates and hypotheses say so.',
+    ['market', 'competitor', 'persona', 'trend', 'report'].map(k => { const r = rows('research').filter(x => x.kind === k).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)); return r.length ? sec({ market: 'Markets', competitor: 'Competitors', persona: 'Buyers', trend: 'Trends', report: 'Reports' }[k], `<div class="grid wide">${r.map(x => `<article class="card"><small>${esc(S.agents[x.by]?.name)}, ${day(x.date)}</small><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${x.profile ? more('p' + x.id, 'Profile', `<dl>${Object.entries(x.profile).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`) : ''}${more('r' + x.id, `${x.findings.length} findings`, `<div class="list">${x.findings.map(f => `<div>${tag(words(f.type))} ${esc(f.text)} ${f.source ? `<small>${f.source.startsWith('internal:') ? esc(f.source.slice(9)) : link(f.source)}, read ${day(f.read)}</small>` : ''}</div>`).join('')}</div>`)}</article>`).join('')}</div>`) : '' }).join('')
+    + sec('Company knowledge', `<div class="list card">${rows('knowledge').sort((a, b) => !!b.conflict - !!a.conflict).map(x => `<div><div class="row">${tag({ fact: 'Verified fact', assumption: 'You approved', hypothesis: 'Hypothesis', outdated: 'Outdated' }[x.status])}<b>${esc(x.title)}</b></div><p>${esc(x.body)}</p><small>${esc(x.source)}, version ${esc(x.version)}</small>${x.conflict ? `<p><b>Conflict:</b> ${esc(x.conflict.body)} <small>${esc(x.conflict.source)}</small></p><div class="row">${btn('settle', 'Use the new one', x.id, 'go')}${btn('keep', 'Keep the current one', x.id)}</div>` : ''}</div>`).join('') || none('Nothing recorded yet.')}</div>`)]],
+  content: ['Content', () => {
+    const cal = rows('content').filter(d => d.when && !['archived', 'published', 'measured'].includes(d.stage)).sort((a, b) => a.when.localeCompare(b.when)), ids = new Set(cal.map(d => d.id)), ideas = c.rankIdeas(S).filter(d => !ids.has(d.id)), done = rows('content').filter(d => ['published', 'measured'].includes(d.stage)).sort((a, b) => (b.when ?? '').localeCompare(a.when ?? ''))
+    const rest = rows('content').filter(d => !ids.has(d.id) && ['script', 'production', 'review', 'waiting', 'approved'].includes(d.stage))
+    return ['From idea to approved post', 'Sales potential and reach potential are scored apart, because a popular post is not always a useful one.',
+      sec('Calendar', `<div class="grid">${cal.map(contentCard).join('') || none('Nothing is dated yet.')}</div>`) + (rest.length ? sec('In production', `<div class="grid">${rest.map(contentCard).join('')}</div>`) : '')
+      + sec('Ranked ideas', `<div class="grid">${ideas.map(contentCard).join('') || none('No open ideas.')}</div>`) + sec('Published', `<div class="grid">${done.map(contentCard).join('') || none('Nothing published yet.')}</div>`)]
+  }],
+  campaigns: ['Campaigns', () => ['One channel, one offer, one next step', 'Every campaign has its own market, language and result.',
+    `<div class="grid wide">${rows('campaigns').map(x => { const r = c.campaignResults(S, x.id); return `<article class="card"><div class="row">${tag(words(x.status), x.status === 'active' ? 'on' : '')}${tag(S.products[x.product]?.name ?? x.product)}${tag(x.market)}</div><h3>${esc(x.name)}</h3><p>${esc(x.objective)}</p><dl><dt>For</dt><dd>${esc(x.audience)}</dd><dt>Language</dt><dd>${esc(x.language)}</dd><dt>Channels</dt><dd>${esc(x.channels.join(', '))}</dd><dt>Offer</dt><dd>${esc(x.offer)}</dd><dt>Next step</dt><dd>${esc(x.cta)}</dd><dt>Budget</dt><dd>${esc(x.budget ?? 0)}</dd><dt>Stop if</dt><dd>${esc(x.stopIf ?? 'Not set')}</dd></dl>${nums([['Spent', r.spend], ['Reach', r.reach], ['Clicks', r.clicks], ['Enquiries', r.leads], ['Qualified', r.qualified], ['Calls booked', r.meetings]].map(([label, value]) => ({ label, value, note: '' })))}<small>Cost per enquiry: ${r.costPerLead ?? 'not measured, nothing spent or no enquiry yet'}</small>
+      <div class="row">${x.status !== 'active' ? btn('camp', 'Start this campaign', x.id + '|active', 'go') : btn('camp', 'Pause', x.id + '|paused')}</div></article>` }).join('') || none('No campaign yet.')}</div>`
+    + sec('Experiments', `<div class="list card">${rows('experiments').map(e => `<div><div class="row">${tag(words(e.status))}<b>${esc(e.hypothesis)}</b></div><p>${esc(e.change)}</p><small>Decided by ${esc(e.metric)}, after at least ${esc(e.minimumSample)}</small>${e.result ? `<p>${esc(e.result)}</p>` : ''}</div>`).join('') || none('No experiment yet.')}</div>`)]],
+  leads: ['Leads', () => {
+    const ls = rows('leads').map(l => ({ ...l, s: c.scoreLead(l.factors) })).sort((a, b) => b.s.score - a.s.score), stages = c.LEAD_STAGES.map(s => [words(s), ls.filter(l => l.stage === s).length])
+    return [`${ls.filter(l => l.s.qualified).length} qualified companies`, S.config.controls?.outreach === false ? 'Outreach is switched off, as you asked. Messages can be drafted but not sent.' : 'Every message needs your approval before it is sent.',
+      sec('Pipeline', bars(stages)) + sec('Companies', `<div class="grid">${ls.map(l => `<article class="card"><div class="row">${tag(words(l.stage))}${tag(`${l.s.band}, ${l.s.score}`, l.s.qualified ? 'on' : '')}${l.inbound ? tag('Came to us') : ''}</div><h3>${esc(l.company)}</h3><small>${esc(l.industry)}, ${esc(l.country)}${l.size ? `, ${esc(l.size)}` : ''}</small><p>${esc(l.problem)}</p><p><b>Next:</b> ${esc(l.nextAction)}</p>
+      ${more('l' + l.id, 'Why this score', `<div class="list">${l.s.reasons.map(r => `<div><b>${esc(r.label)}, ${r.level} of 3</b><br>${esc(r.why)}</div>`).join('')}</div>${l.s.unknown.length ? `<p class="m">Unknown: ${esc(l.s.unknown.join(', '))}</p>` : ''}${l.s.blocked ? `<p>${esc(l.s.blocked)}</p>` : ''}`)}
+      ${more('e' + l.id, 'Company and evidence', `<dl><dt>Website</dt><dd>${link(l.website)}</dd><dt>Contact</dt><dd>${esc([l.contact?.name, l.contact?.role, l.contact?.email].filter(Boolean).join(', ') || 'Not found')}</dd><dt>Offer</dt><dd>${esc(S.products[l.offering]?.name ?? l.offering)}</dd><dt>Source</dt><dd>${esc(l.source)}</dd>${l.meeting ? `<dt>Call</dt><dd>${time(l.meeting.startsAt)}, confirmed by ${esc(l.meeting.source)}</dd>` : ''}</dl><ul>${l.evidence.map(e => `<li>${esc(e.text)} ${e.url ? link(e.url) : ''}</li>`).join('')}</ul>${l.outreach ? `<div class="copy">${esc(l.outreach.body)}</div>` : ''}`)}
+      ${(m => m.length ? `<div class="row">${m.map(s => btn('lead', words(s), l.id + '|' + s)).join('')}</div>` : '')(c.leadMoves(l.stage).filter(s => !['contacted', 'contact_drafted', 'meeting_booked', 'contact_approved'].includes(s)))}</article>`).join('') || none('No companies yet.')}</div>`)
+      + sec('Add a company', `<form class="card" data-form="lead">${field('l-company', 'Company', 'required')}${field('l-website', 'Website', 'type="url" placeholder="https://"')}${field('l-country', 'Country', 'required')}${field('l-industry', 'Industry', 'required')}${field('l-contact', 'Contact person')}${pick('l-off', 'Interested in', rows('products').map(p => [p.id, p.name]))}<label class="f" for="l-need">What do you know about them?<textarea id="l-need" data-f rows="2" required>${esc(draft['l-need'])}</textarea></label><label class="t f" for="l-in"><input type="checkbox" id="l-in" data-f ${draft['l-in'] ? 'checked' : ''}>They contacted us first</label><div class="f"><button class="go" ${owner ? '' : 'disabled'}>Add the company</button></div></form>`)]
+  }],
+  analytics: ['Results', () => {
+    const k = c.kpis(S), ms = c.latestMetrics(S).filter(m => m.content !== 'website').sort((a, b) => (b.values.reach ?? -1) - (a.values.reach ?? -1)), pt = c.patterns(S), v = x => x === null || x === undefined ? 'Not measured' : x.toLocaleString('en-GB')
+    const by = (key, name) => { const g = {}; for (const m of ms) { const n = key(m); if (n) (g[n] ??= []).push(m) } return sec(name, bars(Object.entries(g).map(([n, x]) => [n, c.total(x, 'reach'), `${x.length} posts`]))) }
+    return ['What happened, without guessing', 'Not measured means nobody could count it. Zero means it was counted and it was zero.',
+      sec('Business', nums([k.qualified, k.inbound, k.booked, k.opportunities, k.proposals, k.won, k.revenue])) + sec('Attention', nums([k.reach, k.engagement, k.clicks, k.visits, k.conversion, k.spend, k.costPerQualified]))
+      + by(m => m.platform, 'Reach by platform') + by(m => S.content[m.content]?.language === 'en' ? 'English' : S.content[m.content] ? 'Arabic' : null, 'Reach by language')
+      + sec('Posts', `<div class="scroll"><table><thead><tr><th>Post</th><th class="n">Reach</th><th class="n">Reactions</th><th class="n">Comments</th><th class="n">Clicks</th></tr></thead><tbody>${ms.map(m => `<tr><td>${esc(S.content[m.content]?.title ?? m.content)}<br><small>${esc(m.platform)}, read ${day(m.date)}</small></td>${['reach', 'reactions', 'comments', 'clicks'].map(x => `<td class="n">${v(m.values[x])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)
+      + sec('What the numbers suggest', `<div class="list card">${pt.filter(p => p.against !== null && p.reach !== p.against).map(p => `<div><b>${esc(p.value)}</b>: typical reach ${p.reach} against ${p.against} overall, from ${p.posts} posts. ${p.confident ? '' : '<small>Small sample, so it moves an idea by one point only.</small>'}</div>`).join('') || none('Not enough posts yet.')}</div>`, 'These patterns change the ranking of new ideas.')
+      + sec('What we cannot know', `<div class="card">${list(['A person who sees two posts is counted twice in reach.', 'A call can be traced to a post only when the link carries its reference and the person sends the form.', 'Someone who sees a post and later types the address by hand cannot be traced.', 'Enquiries made in private messages appear only when someone adds them.'])}</div>`)]
+  }],
+  connections: ['Connections', () => { const o = ['connected', 'partial', 'missing', 'off']; return ['What is really connected', 'Nothing here is assumed. Missing ones show the step that connects them.',
+    `<div class="grid">${rows('integrations').sort((a, b) => o.indexOf(a.status) - o.indexOf(b.status)).map(i => `<article class="card"><div class="row">${tag({ connected: 'Connected', partial: 'Partly connected', missing: 'Not connected', off: 'Switched off' }[i.status], i.status === 'connected' ? 'on' : '')}</div><h3>${esc(i.name)}</h3><p>${esc(i.purpose)}</p><p class="m">${esc(i.setup)}</p>${i.error ? `<p>${esc(i.error)}</p>` : ''}${more('i' + i.id, 'Access and limits', `<dl><dt>Sign-in</dt><dd>${esc(i.auth)}</dd><dt>Access</dt><dd>${esc(i.scopes.join(', ') || 'None')}</dd><dt>Data</dt><dd>${esc(i.data)}</dd><dt>Allowed</dt><dd>${esc(i.actions.join(', ') || 'Nothing')}</dd><dt>Limits</dt><dd>${esc(i.limits)}</dd>${i.checked ? `<dt>Checked</dt><dd>${day(i.checked)}</dd>` : ''}</dl>`)}</article>`).join('')}</div>`] }],
+  controls: ['Controls', () => {
+    const l = c.limits(S), cn = S.config.controls ?? {}, runs = rows('runs').sort((a, b) => b.startedAt.localeCompare(a.startedAt)), br = S.config.brand ?? {}
+    const sw = (k, t, on) => `<label class="t"><input type="checkbox" data-sw="${k}" ${on ? 'checked' : ''} ${owner ? '' : 'disabled'}>${esc(t)}</label>`
+    return ['You hold the switches', 'External actions always need your approval, whatever is ticked here.',
+      sec('Switches', `<div class="card">${sw('agency', 'The agency may work', cn.agency !== false)}${sw('publishing', 'Approved posts may be published', cn.publishing !== false)}${sw('outreach', 'Approved messages may be sent to companies', cn.outreach !== false)}</div>`)
+      + sec('Limits', `<form class="card" data-form="limits">${[['moneyPerMonth', 'Money per month'], ['runsPerDay', 'Workflow runs per day'], ['runsPerWorkflowPerDay', 'Runs of one workflow per day'], ['retries', 'Retries after a failure'], ['failuresBeforeStop', 'Failures before it stops'], ['itemsPerRun', 'Items per run']].map(([k, t]) => `<label for="x-${k}">${t}<input type="number" min="0" id="x-${k}" data-f value="${esc(draft['x-' + k] ?? l[k])}"></label>`).join('')}<div class="f"><button class="go" ${owner ? '' : 'disabled'}>Save the limits</button></div></form>`)
+      + sec('Runs and cost', runs.length ? `<div class="scroll"><table><thead><tr><th>Run</th><th>Result</th><th class="n">Money</th><th class="n">Tokens</th></tr></thead><tbody>${runs.slice(0, 20).map(r => `<tr><td>${esc(S.config.workflows?.[r.workflow]?.name ?? r.workflow)}<br><small>${time(r.startedAt)}, ${esc(r.trigger)}</small></td><td>${esc(words(r.status))}<br><small>${esc(r.note)}</small></td><td class="n">${esc(r.cost?.money ?? 0)}</td><td class="n">${r.cost?.tokens ?? 'Not measured'}</td></tr>`).join('')}</tbody></table></div>` : none('No runs yet.'), S.config.models?.note)
+      + sec('Who may do what', `<div class="card">${rows('agents').map(a => more('w' + a.id, `${a.name}, ${a.title}`, `${sw('pause:' + a.id, 'May work', !a.paused)}${a.actions.map(x => sw(`perm:${a.id}:${x}`, (c.EXTERNAL_ACTIONS[x] ? c.EXTERNAL_ACTIONS[x] + ', after your approval' : words(x.replace('.', ': '))), c.can({ ...S, agents: { ...S.agents, [a.id]: { ...a, paused: false } } }, a.id, x))).join('')}`)).join('')}</div>`)
+      + sec('Brand, products and markets', `<div class="grid"><article class="card"><h3>${esc(br.name)}</h3><p>${esc((br.languages ?? []).join(', '))}</p>${list(br.rules)}</article>${rows('products').map(p => `<article class="card"><div class="row">${tag(p.status)}</div><h3>${esc(p.name)}</h3><p>${esc(p.positioning)}</p><small>Goal: ${esc(p.conversion)}</small>${more('pr' + p.id, 'What may be said', `<p><b>Verified</b></p>${list(p.verified)}<p><b>Never say</b></p>${list(p.notAllowed)}<p><b>For</b> ${esc(p.audience)}</p>`)}</article>`).join('')}</div>`)
+      + sec('Add a product', `<form class="card" data-form="product">${field('p-name', 'Name', 'required')}${field('p-aud', 'Who is it for?', 'required')}${field('p-goal', 'What should people do?', 'required placeholder="Book a demo"')}<label class="f" for="p-facts">What is true about it today? One fact per line<textarea id="p-facts" data-f rows="3" required>${esc(draft['p-facts'])}</textarea></label><div class="f"><button class="go" ${owner ? '' : 'disabled'}>Add the product</button></div></form>`)
+      + sec('Activity log', `<div class="list">${c.auditLog(S).slice(0, 60).map(x => `<div class="row"><small style="flex:0 0 110px">${time(x.at)}</small><b>${esc(S.agents[x.actor]?.name ?? words(x.actor))}</b><span style="flex:1 1 200px">${esc(x.action)}, ${esc(x.ref)}${x.note ? `. ${esc(x.note)}` : ''}</span>${x.result === 'done' ? '' : tag(x.result)}</div>`).join('') || none('Nothing yet.')}</div>`)]
+  }],
+}
+const route = () => views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview'
+let queued = false
+function draw(force) {
+  if (!force && $('main').contains(document.activeElement) && document.activeElement.matches('input:not([type=checkbox]),textarea,select')) { queued = true; return }
+  queued = false
+  const r = route(), n = waiting().length
+  $('nav').innerHTML = Object.entries(views).map(([k, [t]]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t}${k === 'overview' && n ? ` (${n})` : ''}</a>`).join('')
+  const here = $('nav').querySelector('[aria-current]'); $('nav').scrollLeft = here.offsetLeft - $('nav').offsetLeft - 60
+  if (dead) { $('lede').textContent = dead; if (!fresh.size) return }
+  if (fresh.size < Object.keys(S).length && !dead) return
+  if (!Object.keys(S.agents).length) { $('title').textContent = 'The agency is not set up yet'; $('lede').textContent = 'Ask Claude in the project to load its records.'; $('main').innerHTML = ''; return }
+  try {
+    const [t, l, html] = views[r][1]()
+    $('title').textContent = t; $('lede').textContent = dead || l; $('main').innerHTML = html
+  } catch (e) { $('title').textContent = 'This section could not be shown'; $('lede').textContent = e.message; $('main').innerHTML = '' }
+}
+function say(t) { $('say').textContent = t; clearTimeout(sayTimer); sayTimer = setTimeout(() => $('say').textContent = '', 6000) }
+/* The approval is written last, so a dropped connection leaves it open to press again. */
+async function commit(writes, done) {
+  if (busy) return
+  busy = true; draw(true)
+  try {
+    const order = [...writes].sort((a, b) => a.path.startsWith('approvals/') - b.path.startsWith('approvals/'))
+    for (const w of order) await db.doc(w.path)[w.op === 'set' || !S[w.path.split('/')[0]][w.path.split('/')[1]] ? 'set' : 'update'](JSON.parse(JSON.stringify(w.data)))
+    say(done); return true
+  } catch (e) { say(e.code === 'invalid_argument' ? 'Only the owner can change this' : 'Not saved. Check the connection and try again') } finally { busy = false; draw(true) }
+}
+const log = (action, ref, note = '') => c.auditEntry({ now: Date.now(), actor: 'owner', action, ref, note })
+const merge = (path, data) => ({ op: 'merge', path, data })
+const acts = {
+  approve: id => commit(c.decideApproval(S, { id, decision: 'approved', by: 'owner', via: 'page', note: draft['n-' + id] ?? '', now: Date.now() }), 'Approved'),
+  reject: id => commit(c.decideApproval(S, { id, decision: 'rejected', by: 'owner', via: 'page', note: draft['n-' + id] ?? '', now: Date.now() }), 'Sent back to the team'),
+  cancel: id => commit([merge('tasks/' + id, { status: 'cancelled' }), log('task.cancel', 'tasks/' + id)], 'Task cancelled'),
+  camp: a => { const [id, status] = a.split('|'); return commit([merge('campaigns/' + id, { status }), log('campaign.' + status, 'campaigns/' + id)], status === 'active' ? 'Campaign started. Its posts still need approval' : 'Campaign paused') },
+  lead: a => { const [id, to] = a.split('|'); return commit(c.moveLead(S, { id, to, by: 'owner', now: Date.now() }), 'Moved to ' + words(to).toLowerCase()) },
+  clear: id => commit(rows('runs').filter(r => r.workflow === id && r.status === 'failed' && !r.cleared).map(r => merge('runs/' + r.id, { cleared: true })).concat(log('run.clear', 'config/workflows', id)), 'It may run again'),
+  settle: id => { const k = S.knowledge[id]; return commit(c.writeKnowledge(S, { id, by: 'owner', now: Date.now(), resolve: true, doc: { title: k.title, body: k.conflict.body, status: 'fact', source: k.conflict.source } }), 'Updated') },
+  keep: id => commit([merge('knowledge/' + id, { conflict: null }), log('knowledge.keep', 'knowledge/' + id)], 'Kept'),
+}
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'item'
+const uid = s => `${slug(s)}-${Date.now().toString(36)}`
+const v = id => (draft[id] ?? $(id)?.value ?? '').toString().trim()
+const forms = {
+  task: () => { const id = uid(v('t-title')); return commit([{ op: 'set', path: 'tasks/' + id, data: { title: v('t-title'), agent: v('t-agent'), status: 'queued', createdAt: new Date().toISOString(), by: 'owner' } }, log('task.write', 'tasks/' + id)], 'Task added') },
+  lead: () => { const id = uid(v('l-company')); return commit([{ op: 'set', path: 'leads/' + id, data: { company: v('l-company'), website: v('l-website'), country: v('l-country'), industry: v('l-industry'), contact: { name: v('l-contact') }, offering: v('l-off'), problem: v('l-need'), source: draft['l-in'] ? 'Contacted us' : 'Added by the owner', inbound: !!draft['l-in'], evidence: [{ text: 'Told by the owner: ' + v('l-need') }], factors: {}, stage: 'identified', nextAction: 'SALES researches and scores it' } }, log('lead.write', 'leads/' + id)], 'Company added') },
+  limits: () => commit([merge('config/limits', Object.fromEntries(Object.keys(c.LIMITS).map(k => [k, Math.max(0, Number(v('x-' + k)) || 0)]))), log('limits.change', 'config/limits')], 'Limits saved'),
+  product: () => { const id = uid(v('p-name')); return commit([{ op: 'set', path: 'products/' + id, data: { name: v('p-name'), status: 'New', conversion: v('p-goal'), audience: v('p-aud'), positioning: '', page: null, verified: v('p-facts').split('\n').map(s => s.trim()).filter(Boolean), notAllowed: ['Anything not in the verified list'], pillars: [], angles: [] } }, log('product.write', 'products/' + id)], 'Product added') },
+}
+const guard = fn => { try { return fn() } catch (e) { say(e.message) } }
+$('main').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && db) guard(() => acts[b.dataset.act](b.dataset.a)) })
+$('main').addEventListener('input', e => { const t = e.target; if (t.matches('[data-f]')) { draft[t.id] = t.type === 'checkbox' ? t.checked : t.value; window.claude?.hot?.snapshot?.(() => ({ draft, opened })) } })
+$('main').addEventListener('change', e => {
+  const k = e.target.dataset.sw, on = e.target.checked
+  if (!k || !db) return
+  const [kind, agent, action] = k.split(':')
+  guard(() => kind === 'pause' ? commit([merge('agents/' + agent, { paused: !on }), log(on ? 'agent.resume' : 'agent.pause', 'agents/' + agent)], on ? 'Back to work' : 'Paused')
+    : kind === 'perm' ? commit([merge('config/permissions', { [agent]: { [action]: on } }), log('permission.change', 'agents/' + agent, `${action} ${on ? 'on' : 'off'}`)], 'Saved')
+    : commit([merge('config/controls', { [k]: on }), log('control.change', 'config/controls', `${k} ${on ? 'on' : 'off'}`)], 'Saved'))
+})
+$('main').addEventListener('submit', e => { e.preventDefault(); const f = e.target, k = f.dataset.form; if (!db) return; for (const x of f.querySelectorAll('[data-f]')) draft[x.id] = x.type === 'checkbox' ? x.checked : x.value; const ids = [...f.querySelectorAll('[data-f]')].map(x => x.id); guard(() => forms[k]()?.then(ok => { if (ok) { for (const i of ids) delete draft[i]; draw(true) } })) })
+$('main').addEventListener('toggle', e => { if (e.target.dataset.d) opened[e.target.dataset.d] = e.target.open }, true)
+$('main').addEventListener('focusout', () => setTimeout(() => queued && draw(), 150))
+addEventListener('hashchange', () => { draw(true); scrollTo(0, 0) })
+async function start(saved) {
+  draft = saved?.draft ?? {}; opened = saved?.opened ?? {}
+  draw()
+  const slow = setTimeout(() => { dead = 'The records cannot be reached yet. This page keeps trying.'; draw() }, 10000)
+  db = await window.claude?.use('db') ?? null
+  if (!db) { clearTimeout(slow); dead = 'Sign in to Claude to see the records.'; return draw() }
+  const user = await window.claude.use('user'); owner = (await user?.isOwner()) ?? false
+  for (const k of Object.keys(S)) db.collection(k).onSnapshot(s => {
+    S[k] = Object.fromEntries(s.docs.map(d => [d.id, d.data()]))
+    if (!s.metadata.fromCache || s.docs.length) fresh.add(k)
+    if (fresh.size === Object.keys(S).length) { clearTimeout(slow); dead = '' }
+    draw()
+  }, () => { clearTimeout(slow); dead = 'The connection to the records was lost. Open the page again.'; draw() })
+}
+const hot = window.claude?.hot
+hot?.ready ? hot.ready(start) : start(hot?.data)
+}
+</script>
+</body>
+</html>

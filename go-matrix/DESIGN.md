@@ -85,6 +85,16 @@ typography:
     fontSize: 13px
     fontWeight: 600
     lineHeight: 1.3
+  headline-ar:
+    fontFamily: Cairo
+    fontSize: 52px
+    fontWeight: 800
+    lineHeight: 1.25
+  body-ar:
+    fontFamily: Cairo
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.8
   sm:
     display:
       fontFamily: Montserrat
@@ -237,6 +247,11 @@ components:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.neutral}"
     size: 34px
+  share-image:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    width: 1200px
+    height: 630px
   board-freighmatrix:
     backgroundColor: "{colors.freighmatrix.navy}"
     textColor: "{colors.on-primary}"
@@ -255,6 +270,18 @@ components:
     backgroundColor: "{colors.freighmatrix.teal}"
     textColor: "{colors.freighmatrix.navy}"
     size: 8px
+  form-field:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    height: 48px
+    padding: 14px
+  form-field-dark:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    rounded: "{rounded.sm}"
+    height: 48px
   video-play:
     backgroundColor: "{colors.freighmatrix.orange}"
     textColor: "{colors.freighmatrix.navy}"
@@ -296,12 +323,17 @@ Both themes are required. The theme is chosen by a visible switch in the nav (re
 - Sentence case everywhere. No all-caps labels or eyebrows above headings.
 - Body copy runs 16 to 20px with lines under about 70 characters.
 - Headings scale fluidly between the `sm` and top-level sizes with `clamp()`.
+- **Arabic pages** use **Cairo** (`headline-ar`, `body-ar`), set right to left. Arabic needs looser line height than Latin, and no negative letter spacing. The brand is written "جو ماتريكس" in Arabic text, with "GO Matrix" kept in Latin in the logo.
 
 ## Layout
 
 Full-width colour bands with content centred in a 1240px column. Gutters are 16px on phones and up to 40px on desktop. Sections breathe with 64px to 120px of vertical padding.
 
-The page order is: hero (headline, CTAs, animated logo), ticker of system types, system builder, before/after board, products, how we work (3 steps), contact, footer. Grids use `repeat(auto-fill, minmax(min(100%, Npx), 1fr))` so buttons and cards rewrap on any screen. Media keeps fixed aspect ratios: logo 1/1, video 16/9, board 5/3.4 (stacked on phones).
+The page order is: hero (headline, CTAs, animated logo), ticker of system types, system builder, before/after board, products, how we work (3 steps), contact, footer. Inner pages (About, What we build, FreighMatrix, Arabic) share one layout from `site/site.css`: a maroon header band with the nav, an H1 and a lede; content sections on the page surface, alternating with `surface-container`; a maroon contact band; then the footer. Every page links to the others from the nav and footer, and its title starts with what the page is about followed by "GO Matrix". Inner pages follow the system theme and need no JavaScript, except the booking page, whose form uses a small inline script to write the email.
+
+**Booking pages** (`/book/` and `/ar/book/`) are where every "book a call" button leads. They hold one offer and one goal, with no links to other offers in the page body. When an online calendar is set, a card with the page's gold button ("Pick a time") comes first, then an `h3` that introduces the form as the second way, `lg` apart. The form's own button is outlined, so only one gold button competes for attention.
+
+Grids use `repeat(auto-fill, minmax(min(100%, Npx), 1fr))` so buttons and cards rewrap on any screen. Media keeps fixed aspect ratios: logo 1/1, video 16/9, board 5/3.4 (stacked on phones).
 
 ## Elevation & Depth
 
@@ -326,9 +358,11 @@ Motion is a selling point here, so it's plentiful but always meaningful:
 - **Tone:** confident, plain and practical. Say what the system does for the company. No hype words, no exclamation marks.
 - **Lead message:** "Whatever system your company needs, we build it." Custom systems come first, and products are supporting proof.
 - **Capitalization:** sentence case for headings, buttons and labels.
+- **Company name:** "GO Matrix" in headings and the logo. Also write the one-word form "GoMatrix" at least once on every page (the hero lede and the footer), so search engines connect both spellings. Say where we are in plain words: "software and AI company in Cairo, Egypt".
 - **Terminology:** "system" for what we build, "module" for a part of it. Product names are FreighMatrix and GOldMatrix, written exactly like that.
 - **Buttons:** a verb phrase that names the outcome, such as "Build your system", "Email my list" or "Try the FreighMatrix demo".
 - **Contact:** email only, info@gomatrixco.com. Never show a phone number or the office address.
+- **Main action:** "Book a 20-minute call" (Arabic: "احجز مكالمة 20 دقيقة"). It is the gold button in the contact band of every page. Email is the quieter second choice.
 - **Samples:** illustrative data is marked once nearby ("Sample tasks for illustration"). Never invent testimonials, client logos or statistics.
 
 ## Components
@@ -340,7 +374,9 @@ Live implementation: `@site/index.html`.
 - **Module toggle:** a pressable button with an icon, a label and a check circle. When selected it turns maroon with a gold check.
 - **Product tab:** a large button with a drawn SVG product icon, the name in the product's colours and a status pill. Never use pasted PNG icons.
 - **Card:** a panel on `surface-card` with a 1px outline.
+- **Form field:** a 48px input on the page surface with a 1px muted outline, a bold label above it and a full gold focus ring. Choices with several answers are pills that turn maroon when picked.
 - **Ticker:** a gold band scrolling the system types, separated by maroon dots.
+- **Share image:** `share-image` is the 1200×630 picture shown when the site is shared or listed (`site/media/og-image.png`). Maroon background, the dark-theme Neural G logo, one line in Montserrat about custom systems, gold accent, and www.gomatrixco.com. No photos, no phone number.
 
 ## Do's and Don'ts
 

@@ -1,0 +1,7 @@
+# Keep the Cloudflare Pages copies of the site out of Google,
+# so only www.gomatrixco.com is listed.
+https://gomatrix-72p.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.gomatrix-72p.pages.dev/*
+  X-Robots-Tag: noindex
