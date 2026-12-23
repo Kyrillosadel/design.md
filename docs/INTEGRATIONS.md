@@ -10,7 +10,7 @@ The live registry, with status and errors, is in the command center under Connec
 | Picture and video rendering | Posts, reels, voices | Connected | None, runs from code | Paid generators stay off |
 | Website hosting | gomatrixco.com on Cloudflare Pages | Partly | Owner's sign-in on their computer | Backup and approval before each deploy |
 | Google Search Console | Searches that show the site | Partly | Verified by the owner | The agency cannot read it directly |
-| Zoho Bookings | Times and confirmed calls | **Missing** | A public booking page made by the owner | Free plan: one person, one event type, one calendar |
+| Zoho Bookings | Times and confirmed calls | Partly connected: live on the booking pages since 23 December 2026, video link still to set | A public booking page made by the owner | Free plan: one person, one event type, one calendar |
 | Cloudflare Web Analytics | Visits and referrers | Partly connected: counting since 23 December 2026, read in the dashboard | Owner's Cloudflare dashboard | Free, no personal tracking |
 | YouTube, X | Longer demos, posts | Missing | Not needed for the first sprint | X needs a free Buffer channel |
 | TikTok, all ads | | Off | The owner's decision | Spending limit is zero |
