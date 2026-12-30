@@ -70,7 +70,7 @@ FACEBOOK_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
 NAV = {
     "en": [("/", "Home"), ("/services/", "What we build"), ("/freighmatrix/", "FreighMatrix"),
            ("/about/", "About"), ("/ar/", "العربية")],
-    "ar": [("/ar/", "الرئيسية"), ("/ar/#build", "ماذا نبني"), ("/ar/#freighmatrix", "FreighMatrix"),
+    "ar": [("/ar/", "الرئيسية"), ("/ar/#build", "ماذا نبني"), ("/ar/freighmatrix/", "FreighMatrix"),
            ("/ar/#how", "طريقة عملنا"), ("/", "English")],
 }
 
@@ -238,7 +238,7 @@ about_body = f'''<section><div class="wrap">
     <details><summary>What does GO Matrix do?</summary><p>GO Matrix builds custom business systems for companies: ERP, CRM, inventory, HR and payroll, dashboards, workflow automation and AI assistants. See <a href="/services/">what we build</a>.</p></details>
     <details><summary>Is GoMatrix the same company as GO Matrix?</summary><p>Yes. GoMatrix and GO Matrix are the same company, at www.gomatrixco.com. In Arabic we are جو ماتريكس.</p></details>
     <details><summary>Where is GO Matrix based?</summary><p>We are based in Cairo, Egypt, and work with companies in Egypt and the region.</p></details>
-    <details><summary>Which products does GO Matrix make?</summary><p><a href="/freighmatrix/">FreighMatrix</a>, an ERP for freight forwarders with a live demo, and GOldMatrix, our next product, which is in the works.</p></details>
+    <details><summary>Which products does GO Matrix make?</summary><p><a href="/freighmatrix/">FreighMatrix</a>, an ERP for freight forwarders with a product tour online, and GOldMatrix, our next product, which is in the works.</p></details>
     <details><summary>How do I contact GO Matrix?</summary><p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and tell us how your company works today.</p></details>
   </div>
 </div></section>
@@ -296,43 +296,121 @@ SERVICES = page(
              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": p}} for _, t, p in MODULES]}}])
 
 # ---------------------------------------------------------------- FreighMatrix
-fm_body = f'''<section class="fm"><div class="wrap two" style="align-items:center">
+FM_SIZE = {"requests": (1728, 663), "shipments": (1728, 740), "accounting": (1728, 653)}
+
+
+def shots(items, lang):
+    '''Real screens of the FreighMatrix tour. On phones the picture scrolls sideways so the text stays readable.'''
+    out = []
+    for name, title, text, alt in items:
+        w, h = FM_SIZE[name]
+        out.append(f'<figure class="shot"><figcaption><h3>{title}</h3><p>{text}</p></figcaption>'
+                   f'<div class="shot-view" tabindex="0" role="region" aria-label="{title}"><img src="/media/fm-{name}-{lang}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"></div></figure>')
+    return '<div class="shots">' + "".join(out) + "</div>"
+
+
+def faq(items):
+    return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
+
+
+FM_ALT = {"en": "/freighmatrix/", "ar": "/ar/freighmatrix/", "x-default": "/freighmatrix/"}
+
+fm_body = f"""<section class="fm"><div class="wrap">
+  <div class="head"><h2>See the screens your team would use</h2><p>These are screens from our product tour. The companies and numbers in them are sample data.</p></div>
+  {shots([
+      ("requests", "Rate requests and quotes", "Sales sends the request, operations adds the options from each carrier, and the quote goes out as a PDF with your company name.", "Rate requests listed by client, route, service and status"),
+      ("shipments", "Shipments", "Every shipment with its client, route, cargo, departure date and status. Freight can be in dollars and clearance in Egyptian pounds on the same shipment.", "Shipments listed by client, route, service, cargo, departure date and status"),
+      ("accounting", "Accounting", "Profit and loss, the general ledger and customer balances, in the same system as your shipments.", "Profit and loss beside customer balances grouped by how late they are"),
+  ], "en")}
+  <div class="cta" style="margin-top:28px"><a class="btn brand" href="{DEMO}">Watch the product tour</a></div>
+</div></section>
+<section class="alt fm"><div class="wrap">
+  <div class="head"><h2>Built so an owner can trust it</h2></div>
+  {cards([
+      ("erp", "Your own database", "Each company gets a separate copy with its own database. No other company shares it."),
+      ("hr", "You decide who sees what", "Give each person access to the parts they need: shipments, sales, invoices or accounts."),
+      ("globe", "Arabic and English screens", "Each person can work in the language they prefer."),
+  ])}
+</div></section>
+<section class="fm"><div class="wrap two" style="align-items:center">
   <div class="prose">
-    <h2>One system for the whole forwarding desk</h2>
-    <p style="margin-top:16px">Freight forwarders often run rate requests in email, shipments in spreadsheets and agents in WhatsApp. FreighMatrix brings that work into one place, so the team sees every request, quote and shipment from start to finish.</p>
-    <p>We studied the trade, then built the system around it. That is how GO Matrix works for every company.</p>
+    <h2>Made for the way forwarders work</h2>
+    <p style="margin-top:16px">Many forwarding teams keep rate requests in email, shipments in Excel and follow-up in WhatsApp. FreighMatrix gives the team one place to work, from the rate request to the accounts.</p>
   </div>
   <video class="video" src="/media/freighmatrix.mp4" poster="/media/poster.jpg" controls playsinline preload="none" aria-label="FreighMatrix video"></video>
 </div></section>
 <section class="alt fm"><div class="wrap">
-  <div class="head"><h2>What FreighMatrix does</h2></div>
-  {cards([
-      ("quote", "Rate requests and quotes", "Every rate request and quote in one pipeline, from new to won."),
-      ("ship", "Shipments", "Track each shipment in one place instead of across spreadsheets."),
-      ("crm", "Customers and agents", "Customers, overseas agents and their history together."),
-      ("globe", "A live demo", "Open the demo in your browser today and try it yourself."),
+  <div class="head"><h2>Questions owners ask</h2></div>
+  {faq([
+      ("Can I try it myself?", "The tour online is for viewing only. On the call we show you the working system and go through one of your own jobs."),
+      ("Does it do tax e-invoices?", "We set e-invoicing up for each company with its own Tax Authority details and e-seal, and test it with you first."),
+      ("Does it connect to Nafeza?", "Not today. If your company needs it, tell us on the call so we can say what it would take."),
+      ("What does it cost?", "You get a written price after the call, based on your team and the parts you need. The call is free."),
+      ("What if we need something it doesn't have?", "GO Matrix builds FreighMatrix in Cairo, so we can add to it. We tell you first what exists today and what would be new work."),
   ])}
-  <div class="cta" style="margin-top:28px"><a class="btn brand" href="{DEMO}">Try the FreighMatrix demo</a></div>
 </div></section>
-<section><div class="wrap">
-  <div class="head"><h2>Need it shaped to your company?</h2><p>FreighMatrix is built by GO Matrix in Cairo. We can add the modules your forwarding company needs, such as accounting, invoicing, dashboards or a customer portal.</p></div>
-  <div class="cta"><a class="btn brand" href="/services/">See what we build</a></div>
-</div></section>
-{contact()}'''
+{contact()}"""
+
+FM_LD = {"@type": "SoftwareApplication", "name": "FreighMatrix", "applicationCategory": "BusinessApplication",
+         "applicationSubCategory": "Freight forwarding ERP", "operatingSystem": "Web", "inLanguage": ["en", "ar"],
+         "description": "ERP for freight forwarders: rate requests, quotes, shipments, invoices and accounting in one place.",
+         "url": URL + "/freighmatrix/", "sameAs": DEMO, "publisher": ORG, "creator": ORG}
 
 FREIGHMATRIX = page(
     path="/freighmatrix/", lang="en",
     title="FreighMatrix: ERP for freight forwarders | GO Matrix",
-    desc="FreighMatrix is the ERP and operations system for freight forwarders by GO Matrix: rate requests, quotes, shipments, customers and agents in one place. Try the live demo.",
+    desc="FreighMatrix is the ERP for freight forwarders by GO Matrix in Cairo: rate requests, quotes, shipments, invoices and accounting in one place, with Arabic and English screens.",
     h1="FreighMatrix, the ERP for freight forwarders",
-    lede="Rate requests, quotes, shipments, customers and agents in one system. Built by GO Matrix for the way forwarding teams really work.",
+    lede="Rate requests, quotes, shipments, invoices and accounting in one system, with Arabic and English screens. Built by GO Matrix in Cairo.",
     crumb=[("/", "GO Matrix"), ("/freighmatrix/", "FreighMatrix")],
-    cta=f'<a class="btn gold" href="{DEMO}">Try the live demo</a><a class="btn ghost" href="/book/">Book a 20-minute call</a>',
-    body=fm_body,
-    ld=[{"@type": "SoftwareApplication", "name": "FreighMatrix", "applicationCategory": "BusinessApplication",
-         "applicationSubCategory": "Freight forwarding ERP", "operatingSystem": "Web",
-         "description": "ERP and operations system for freight forwarders: rate requests, quotes, shipments, customers and agents in one place.",
-         "url": URL + "/freighmatrix/", "sameAs": DEMO, "publisher": ORG, "creator": ORG}])
+    cta=f'<a class="btn gold" href="/book/">Book a 20-minute call</a><a class="btn ghost" href="{DEMO}">Watch the product tour</a><a class="btn ghost" href="/ar/freighmatrix/" lang="ar">بالعربي</a>',
+    body=fm_body, alt=FM_ALT, ld=[FM_LD])
+
+fm_ar_body = f"""<section class="fm"><div class="wrap">
+  <div class="head"><h2>شوف الشاشات اللي فريقك هيشتغل عليها</h2><p>دي شاشات من جولة المنتج. الشركات والأرقام اللي فيها بيانات تجريبية.</p></div>
+  {shots([
+      ("requests", "طلبات الأسعار وعروض الأسعار", "المبيعات تبعت الطلب، والتشغيل يضيف أسعار كل خط، والعرض يطلع PDF باسم شركتك.", "طلبات الأسعار بالعميل والمسار والخدمة والحالة"),
+      ("shipments", "الشحنات", "كل شحنة بعميلها ومسارها وبضاعتها وميعاد الإبحار وحالتها. والنولون ممكن يكون بالدولار والتخليص بالجنيه في نفس الشحنة.", "الشحنات بالعميل والمسار والخدمة والبضاعة وموعد الإبحار والحالة"),
+      ("accounting", "الحسابات", "الأرباح والخسائر ودفتر الأستاذ وأرصدة العملاء، جنب الشحنات في نفس النظام.", "الأرباح والخسائر وأرصدة العملاء حسب مدة التأخير"),
+  ], "ar")}
+  <div class="cta" style="margin-top:28px"><a class="btn brand" href="{DEMO}">شوف جولة المنتج</a></div>
+</div></section>
+<section class="alt fm"><div class="wrap">
+  <div class="head"><h2>معمول عشان صاحب الشركة يطمن</h2></div>
+  {cards([
+      ("erp", "قاعدة بيانات ليك لوحدك", "كل شركة ليها نسخة منفصلة بقاعدة بيانات خاصة بيها. مفيش شركة تانية بتشاركك فيها."),
+      ("hr", "إنت اللي تحدد مين يشوف إيه", "كل موظف يدخل على الأجزاء اللي محتاجها بس: الشحنات أو المبيعات أو الفواتير أو الحسابات."),
+      ("globe", "شاشات بالعربي والإنجليزي", "كل واحد في الفريق يشتغل باللغة اللي تريحه."),
+  ])}
+</div></section>
+<section class="fm"><div class="wrap two" style="align-items:center">
+  <div class="prose">
+    <h2>معمول لطريقة شغل شركات الشحن</h2>
+    <p style="margin-top:16px">في شركات كتير، طلبات الأسعار في الإيميل، والشحنات في Excel، والمتابعة على واتساب. FreighMatrix بيدّي الفريق مكان واحد يشتغل فيه، من طلب السعر لحد الحسابات.</p>
+  </div>
+  <video class="video" src="/media/freighmatrix.mp4" poster="/media/poster.jpg" controls playsinline preload="none" aria-label="فيديو FreighMatrix بالإنجليزي"></video>
+</div></section>
+<section class="alt fm"><div class="wrap">
+  <div class="head"><h2>أسئلة أصحاب الشركات</h2></div>
+  {faq([
+      ("أقدر أجرّبه بنفسي؟", "الجولة اللي على الإنترنت للمشاهدة بس. في المكالمة بنوريك النظام وهو شغال، ونمشي معاك في شغلانة حقيقية من عندك."),
+      ("فيه فاتورة إلكترونية؟", "بنجهّزها لكل شركة ببياناتها وختمها الإلكتروني، ونجرّبها معاك الأول."),
+      ("بيتوصل بنافذة؟", "لأ، مش دلوقتي. لو شركتك محتاجة ده، قول لنا في المكالمة ونوضح لك محتاج إيه عشان يتعمل."),
+      ("بكام؟", "بنبعتلك سعر مكتوب بعد المكالمة، حسب حجم فريقك والأجزاء اللي محتاجها. المكالمة مجانًا."),
+      ("ولو محتاجين حاجة مش موجودة فيه؟", "GO Matrix هي اللي بتبني FreighMatrix في القاهرة، فنقدر نزوّد عليه. بنقولك الأول إيه الموجود النهارده وإيه اللي هيبقى شغل جديد."),
+  ])}
+</div></section>
+{contact("ar")}"""
+
+FREIGHMATRIX_AR = page(
+    path="/ar/freighmatrix/", lang="ar",
+    title="FreighMatrix: سيستم شركات الشحن الدولي (فريت فورواردر) | جو ماتريكس",
+    desc="FreighMatrix نظام ERP لشركات الشحن الدولي من جو ماتريكس في القاهرة: طلبات الأسعار وعروض الأسعار والشحنات والفواتير والحسابات في مكان واحد، بشاشات عربي وإنجليزي.",
+    h1="FreighMatrix، سيستم شركات الشحن الدولي",
+    lede="طلبات الأسعار وعروض الأسعار والشحنات والفواتير والحسابات في نظام واحد، بشاشات عربي وإنجليزي. من جو ماتريكس (GO Matrix) في القاهرة.",
+    crumb=[("/ar/", "جو ماتريكس"), ("/ar/freighmatrix/", "FreighMatrix")],
+    cta=f'<a class="btn gold" href="/ar/book/">احجز مكالمة 20 دقيقة</a><a class="btn ghost" href="{DEMO}">شوف جولة المنتج</a><a class="btn ghost" href="/freighmatrix/" lang="en">In English</a>',
+    body=fm_ar_body, alt=FM_ALT, ld=[dict(FM_LD, url=URL + "/ar/freighmatrix/")])
 
 # ---------------------------------------------------------------- Arabic
 AR_MODULES = [
@@ -367,8 +445,8 @@ ar_body = f'''<section id="build"><div class="wrap">
 <section id="freighmatrix" class="fm"><div class="wrap">
   <div class="head"><h2>منتجاتنا</h2><p>إلى جانب الأنظمة المخصصة، نبني منتجات جاهزة لمجالات نعرفها جيدًا.</p></div>
   <div class="two">
-    <div class="card"><h3 lang="en" dir="ltr" style="text-align:right">FreighMatrix</h3><p>نظام ERP لشركات الشحن والشحن الدولي (فريت فورواردر): طلبات الأسعار وعروض الأسعار والشحنات والعملاء والوكلاء في نظام واحد، مع نسخة تجريبية تقدر تفتحها اليوم.</p>
-      <div class="cta" style="margin-top:18px"><a class="btn brand" href="{DEMO}">جرّب FreighMatrix</a><a class="btn" style="border-color:currentColor" href="/freighmatrix/" lang="en">FreighMatrix page</a></div></div>
+    <div class="card"><h3 lang="en" dir="ltr" style="text-align:right">FreighMatrix</h3><p>نظام ERP لشركات الشحن والشحن الدولي (فريت فورواردر): طلبات الأسعار وعروض الأسعار والشحنات والفواتير والحسابات في نظام واحد، مع جولة تقدر تشوفها اليوم.</p>
+      <div class="cta" style="margin-top:18px"><a class="btn brand" href="/ar/freighmatrix/">اعرف أكتر عن FreighMatrix</a><a class="btn" style="border-color:currentColor" href="{DEMO}">شوف الجولة</a></div></div>
     <div class="card"><h3 lang="en" dir="ltr" style="text-align:right">GOldMatrix</h3><p>منتجنا القادم قيد التطوير، فريد ومصنوع بشغف. اطلب أن تراه مبكرًا.</p></div>
   </div>
 </div></section>
@@ -516,6 +594,7 @@ BOOK_AR = page(
     ld=[{"@type": "ContactPage", "url": URL + "/ar/book/", "name": "احجز مكالمة مع جو ماتريكس", "about": ORG, "inLanguage": "ar"}])
 
 for rel, html in [("about", ABOUT), ("services", SERVICES), ("freighmatrix", FREIGHMATRIX), ("ar", AR),
+                  ("ar/freighmatrix", FREIGHMATRIX_AR),
                   ("book", BOOK_EN), ("ar/book", BOOK_AR)]:
     out = SITE / rel / "index.html"
     out.parent.mkdir(exist_ok=True)
