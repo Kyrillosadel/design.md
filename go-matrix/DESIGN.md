@@ -282,6 +282,10 @@ components:
     textColor: "{colors.dark.on-surface}"
     rounded: "{rounded.sm}"
     height: 48px
+  product-screen:
+    backgroundColor: "{colors.light.surface-card}"
+    textColor: "{colors.light.on-surface}"
+    rounded: "{rounded.md}"
   video-play:
     backgroundColor: "{colors.freighmatrix.orange}"
     textColor: "{colors.freighmatrix.navy}"
@@ -374,6 +378,7 @@ Live implementation: `@site/index.html`.
 - **Module toggle:** a pressable button with an icon, a label and a check circle. When selected it turns maroon with a gold check.
 - **Product tab:** a large button with a drawn SVG product icon, the name in the product's colours and a status pill. Never use pasted PNG icons.
 - **Card:** a panel on `surface-card` with a 1px outline.
+- **Product screen:** `product-screen` is a real screen of the product in a 1px outlined frame, with a title and one sentence above it. Use sample data only and say so on the page. On phones the frame scrolls sideways so the text stays readable.
 - **Form field:** a 48px input on the page surface with a 1px muted outline, a bold label above it and a full gold focus ring. Choices with several answers are pills that turn maroon when picked.
 - **Ticker:** a gold band scrolling the system types, separated by maroon dots.
 - **Share image:** `share-image` is the 1200×630 picture shown when the site is shared or listed (`site/media/og-image.png`). Maroon background, the dark-theme Neural G logo, one line in Montserrat about custom systems, gold accent, and www.gomatrixco.com. No photos, no phone number.

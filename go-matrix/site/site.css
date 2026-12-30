@@ -80,6 +80,14 @@ section.alt{background:var(--bg2)}
 .fm{--pc:var(--color-freighmatrix-teal-strong)}
 .fm .btn.brand{background:var(--pc)}
 
+/* product screens */
+.shots{display:grid;gap:var(--space-lg)}
+.shot{margin:0;display:grid;gap:var(--space-md)}
+.shot figcaption{max-width:44em}
+.shot figcaption p{color:var(--mute);margin-top:var(--space-sm)}
+.shot-view{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card)}
+.shot-view img{display:block;width:100%;min-width:680px;height:auto}
+
 /* booking form */
 .pick-time{max-width:56em}.or-form{margin:var(--space-lg) 0 var(--space-md)}.pick-time .cta{margin-top:var(--space-md)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:56em;padding:clamp(18px,3vw,32px);border-radius:var(--radius-lg)}
