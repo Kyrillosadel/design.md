@@ -343,7 +343,8 @@ fm_body = f"""<section class="fm"><div class="wrap">
   <div class="head"><h2>Questions owners ask</h2></div>
   {faq([
       ("Can I try it myself?", "The tour online is for viewing only. On the call we show you the working system and go through one of your own jobs."),
-      ("Does it connect to Nafeza or send tax e-invoices?", "Not today. If your company needs either one, tell us on the call so we can say what it would take."),
+      ("Does it do tax e-invoices?", "We set e-invoicing up for each company with its own Tax Authority details and e-seal, and test it with you first."),
+      ("Does it connect to Nafeza?", "Not today. If your company needs it, tell us on the call so we can say what it would take."),
       ("What does it cost?", "You get a written price after the call, based on your team and the parts you need. The call is free."),
       ("What if we need something it doesn't have?", "GO Matrix builds FreighMatrix in Cairo, so we can add to it. We tell you first what exists today and what would be new work."),
   ])}
@@ -393,7 +394,8 @@ fm_ar_body = f"""<section class="fm"><div class="wrap">
   <div class="head"><h2>أسئلة أصحاب الشركات</h2></div>
   {faq([
       ("أقدر أجرّبه بنفسي؟", "الجولة اللي على الإنترنت للمشاهدة بس. في المكالمة بنوريك النظام وهو شغال، ونمشي معاك في شغلانة حقيقية من عندك."),
-      ("بيتوصل بنافذة أو بيبعت فواتير الضرايب الإلكترونية؟", "لأ، مش دلوقتي. لو شركتك محتاجة ده، قول لنا في المكالمة ونوضح لك محتاج إيه عشان يتعمل."),
+      ("فيه فاتورة إلكترونية؟", "بنجهّزها لكل شركة ببياناتها وختمها الإلكتروني، ونجرّبها معاك الأول."),
+      ("بيتوصل بنافذة؟", "لأ، مش دلوقتي. لو شركتك محتاجة ده، قول لنا في المكالمة ونوضح لك محتاج إيه عشان يتعمل."),
       ("بكام؟", "بنبعتلك سعر مكتوب بعد المكالمة، حسب حجم فريقك والأجزاء اللي محتاجها. المكالمة مجانًا."),
       ("ولو محتاجين حاجة مش موجودة فيه؟", "GO Matrix هي اللي بتبني FreighMatrix في القاهرة، فنقدر نزوّد عليه. بنقولك الأول إيه الموجود النهارده وإيه اللي هيبقى شغل جديد."),
   ])}
